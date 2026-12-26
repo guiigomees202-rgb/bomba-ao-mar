@@ -200,7 +200,7 @@ table.man{width:100%;flex:1;border-collapse:separate;border-spacing:3px;table-la
 .loro{position:absolute;z-index:7;animation:pousa .75s cubic-bezier(.3,.9,.4,1) backwards;touch-action:manipulation}.loro-s{width:100%;height:100%;overflow:visible;animation:ginga .5s infinite alternate ease-in-out;transform-origin:50% 90%}
 .asa{animation:asa .16s infinite alternate}.asa.e{transform-origin:44px 56px}.asa.d{transform-origin:76px 56px;animation-name:asad}@keyframes asa{from{transform:rotate(16deg)}to{transform:rotate(-20deg)}}@keyframes asad{from{transform:rotate(-16deg)}to{transform:rotate(20deg)}}
 @keyframes ginga{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-3px)}}@keyframes pousa{from{transform:translate(-60vw,-40vh) scale(.6) rotate(-30deg)}}
-.loro.lousa{left:16%;top:8%;width:68%;height:88%;animation-delay:.45s}.zc{position:relative}.loro.relogio{left:26px;top:-6px;width:82px;height:66px}
+.loro.lousa{left:4%;top:2%;width:92%;height:96%;animation-delay:.45s}.zc{position:relative}.loro.relogio{left:26px;top:-6px;width:82px;height:66px}
 .loro.pena{width:33%;height:46%}.loro.pena .rabisco{position:absolute;inset:0;width:100%;height:100%}.loro.pena .loro-s{position:absolute;inset:10% 18%;width:64%;height:80%}.q0{left:calc(36% + 14px);top:8px}.q1{right:8px;top:8px}.q2{left:calc(36% + 14px);bottom:8px}.q3{right:8px;bottom:8px}
 .loro.canto{right:-6px;top:-34px;width:92px;height:76px}
 .grasna{position:absolute;left:50%;top:5px;transform:translateX(-50%);z-index:5;background:var(--ouro);color:var(--tinta);border:3px solid var(--ink);border-radius:12px;padding:4px 14px;font-weight:700;font-size:14px;white-space:nowrap;animation:popin2 .2s}@keyframes popin2{from{opacity:0}}
@@ -209,7 +209,7 @@ table.man{width:100%;flex:1;border-collapse:separate;border-spacing:3px;table-la
 
 .rib{font-size:clamp(10px,1.62vw,15px)!important;padding:0 1px 6px}.thumb{bottom:-22px}.vira{padding-right:26px}
 .man.safe th svg,.man.order th svg{flex:0 0 20px;height:20px}.ops .seg button{font-size:clamp(11.5px,1.8vw,14px);padding:2px 0}
-#mtabs.many .mt{white-space:normal}.loro.lousa{left:4%;top:2%;width:92%;height:96%}
+#mtabs.many .mt{white-space:normal}
 @media(max-height:400px){.man.order{border-spacing:3px 2px}.man.order .cell{min-height:29px;border-radius:9px}.man.order .cell svg{width:24px;height:24px}.man.order th{height:22px}.man.safe .cell{min-height:32px}.vira{margin:1px 3px;padding:2px 26px 2px 6px;font-size:11.5px}.pg.r{padding:2px 5px}.man .cell{min-height:38px}}
 .man.safe th>div{gap:2px}@media(max-width:700px){.man.safe th small{font-size:10.5px}}
 @media(orientation:portrait) and (max-width:639px){.p-cego.many{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}.p-cego.many #lista{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:44px}.duo.quatro{grid-template-columns:1fr 1fr}.man.order .cell{gap:2px}.man.order .cell svg{width:21px;height:21px}#mtabs.many .mt{letter-spacing:-.03em}}
@@ -261,7 +261,7 @@ table.man{width:100%;flex:1;border-collapse:separate;border-spacing:3px;table-la
 <script>
 'use strict';
 /* =====================================================================
-   BOMBA AO MAR! v5.0 — 3 piratas, 1 barril-bomba, só voz e gestos
+   BOMBA AO MAR! v5.0.1 — 3 piratas, 1 barril-bomba, só voz e gestos
    Seções: CONFIG · UTIL · STATE · MANUAL_RULES · PUZZLE_GENERATOR ·
    ROLE_FILTER · GAME_HOST · AUDIO_ENGINE · VOICE_CALL · NET_CALL · ROOM · DUELO ·
    SVG_AVATARS · SVG_ICONS · FX · BOMBA_2D · LOUSA · MANUAL · SCENE_3D · UI
@@ -291,7 +291,7 @@ const ICE_CONFIG={
    Para usar o seu: {host:'peer.seudominio.com',port:443,path:'/',secure:true} */
 const PEER_SERVER={};
 const ROOM_PREFIX='bomba-amar-';
-const VERSION='5.0'; // aparece no menu e na entrada da sala: todos precisam da mesma
+const VERSION='5.0.1'; // aparece no menu e na entrada da sala: todos precisam da mesma
 
 /* ===================== UTIL ===================== */
 const $=(s,r=document)=>r.querySelector(s);
@@ -555,13 +555,14 @@ class GameHost{
       return;
     }
     if(role!=='cego')return;                                // o Surdo não opera nada além de bater na mesa
-    const i=a.mod,m=this.mods[i];if(!m)return;
+    const i=a.mod;if(!(Number.isInteger(i)&&i>=0&&i<this.mods.length))return;const m=this.mods[i];
     if(a.type==='hand'){this.hand=i;this.dropHold();return this.onChange()}
     if(a.type==='listen'){this.stats.ouvir++;return this.fx('act',{kind:'listen',mod:i})}
     if(m.solved)return;this.hand=i;
     if(m.type==='wires'){
-      if(a.type==='touch'&&a.i>=1&&a.i<=4)return this.fx('act',{kind:'touch',mod:i,at:a.i-1});
-      if(a.type==='cut'&&a.i>=1&&a.i<=4&&!m.cut[a.i-1]){m.cut[a.i-1]=true;this.fx('act',{kind:'cut',mod:i,at:a.i-1});return a.i===m.solution?this.solve(i):this.strike(i)}
+      if(!(Number.isInteger(a.i)&&a.i>=1&&a.i<=4))return;
+      if(a.type==='touch')return this.fx('act',{kind:'touch',mod:i,at:a.i-1});
+      if(a.type==='cut'&&!m.cut[a.i-1]){m.cut[a.i-1]=true;this.fx('act',{kind:'cut',mod:i,at:a.i-1});return a.i===m.solution?this.solve(i):this.strike(i)}
     }
     if(m.type==='compass'){
       if(a.type==='turn'&&(a.d===1||a.d===-1)){m.needle=RING[(RING.indexOf(m.needle)+a.d+4)%4];this.fx('act',{kind:'turn',mod:i,d:a.d});return this.onChange()}
@@ -576,7 +577,7 @@ class GameHost{
         return [-600,0,600].some(d=>secStr(rem+d).includes(String(m.solution)))?this.solve(i):this.strike(i); // tolerância de ±0,6 s
       }
     }
-    if(m.type==='kraken'&&a.type==='key'&&m.keys[a.k]&&!m.pressed.includes(m.keys[a.k])){
+    if(m.type==='kraken'&&a.type==='key'&&Number.isInteger(a.k)&&a.k>=0&&a.k<m.keys.length&&!m.pressed.includes(m.keys[a.k])){
       m.pressed.push(m.keys[a.k]);this.fx('act',{kind:'key',mod:i,at:a.k});if(m.pressed.length<2)return this.onChange();
       const ok=m.pressed.join()===m.solution.join();if(ok)return this.solve(i);m.pressed=[];return this.strike(i);
     }
@@ -604,7 +605,7 @@ class GameHost{
 
 /* ===================== AUDIO_ENGINE (sons da bomba, 100% sintetizados) ===================== */
 const Snd={
-  ctx:null,deaf:false,busyUntil:0,vol:Number(Pref.get('vol','0.8')),
+  ctx:null,deaf:false,busyUntil:0,vivos:new Set(),trovaoAte:0,vol:Number(Pref.get('vol','0.8')),
   /* Chame dentro de um toque: é o que libera o som em iOS e Android. */
   init(){
     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
@@ -618,18 +619,27 @@ const Snd={
     if(this.ctx.state!=='running')this.ctx.resume().catch(()=>{});
     return this.ctx;
   },
+  acorda(){if(this.ctx&&this.ctx.state!=='running'&&this.ctx.state!=='closed')this.ctx.resume().catch(()=>{})},
+  guarda(s){this.vivos.add(s);s.onended=()=>this.vivos.delete(s)},
+  /* Papel novo nesta tela. Quem vira Surdo perde na hora a vibração e todo som já agendado; quem deixa de ser volta a ouvir com os ganhos no lugar. */
+  papel(p){
+    const surdo=p==='surdo';this.deaf=surdo;
+    if(surdo){vibrate(0);this.busyUntil=0;this.vivos.forEach(s=>{try{s.stop()}catch(e){/* já parou */}});this.vivos.clear()}
+    if(!this.ctx)return;this.acorda();this.out.gain.value=this.vol;
+    if(this.ctx.currentTime>=this.trovaoAte)for(const g of [this.fxDuck.gain,this.voz.gain]){g.cancelScheduledValues(0);g.value=1}
+  },
   setVol(v){this.vol=v;Pref.set('vol',String(v));if(this.out)this.out.gain.value=v},
   tone(f,at,dur,{type='sine',vol=.3,to=f,lp=0}={}){
     if(!this.ctx)return;const t=this.ctx.currentTime+at+.01,o=this.ctx.createOscillator(),g=this.ctx.createGain();
     o.type=type;o.frequency.setValueAtTime(f,t);if(to!==f)o.frequency.exponentialRampToValueAtTime(to,t+dur);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol,t+Math.max(.01,dur-.04));g.gain.linearRampToValueAtTime(0,t+dur);
     let n=o;if(lp){const q=this.ctx.createBiquadFilter();q.type='lowpass';q.frequency.value=lp;o.connect(q);n=q}
-    n.connect(g);g.connect(this.out);o.start(t);o.stop(t+dur+.02);
+    n.connect(g);g.connect(this.out);this.guarda(o);o.start(t);o.stop(t+dur+.02);
   },
   noise(at,dur,freq,vol=.3,type='bandpass',to=freq){
     if(!this.ctx)return;const t=this.ctx.currentTime+at+.01,s=this.ctx.createBufferSource(),q=this.ctx.createBiquadFilter(),g=this.ctx.createGain();
     s.buffer=this.nb;s.loop=true;q.type=type;q.frequency.setValueAtTime(freq,t);q.frequency.exponentialRampToValueAtTime(to,t+dur);
-    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(q);q.connect(g);g.connect(this.out);s.start(t,Math.random()*.4);s.stop(t+dur+.02);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(q);q.connect(g);g.connect(this.out);this.guarda(s);s.start(t,Math.random()*.4);s.stop(t+dur+.02);
   },
   /* O aparelho do Surdo não toca som nenhum da bomba durante a partida. */
   play(n){
@@ -654,16 +664,16 @@ const Snd={
   },
   /* Trovão: abafa som e voz por ~1 s. A volta já fica agendada no próprio áudio, então nunca trava em mudo. */
   thunder(){
-    if(!this.ctx)return;const t=this.ctx.currentTime;
+    if(!this.ctx)return;const t=this.ctx.currentTime;this.trovaoAte=t+1.15;
     for(const g of [this.fxDuck.gain,this.voz.gain]){g.cancelScheduledValues(t);g.setValueAtTime(1,t);g.linearRampToValueAtTime(.35,t+.09);g.setValueAtTime(.35,t+.75);g.linearRampToValueAtTime(1,t+1.1)}
     if(this.deaf)return;const c=this.ctx,s=c.createBufferSource(),q=c.createBiquadFilter(),g=c.createGain();s.buffer=this.nb;s.loop=true;q.type='lowpass';q.frequency.setValueAtTime(900,t);q.frequency.exponentialRampToValueAtTime(70,t+1.7);
-    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(this.vol*.9,t+.05);g.gain.setValueAtTime(this.vol*.5,t+.3);g.gain.linearRampToValueAtTime(this.vol*.75,t+.42);g.gain.exponentialRampToValueAtTime(.001,t+1.8);s.connect(q);q.connect(g);g.connect(c.destination);s.start(t);s.stop(t+1.9);
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(this.vol*.9,t+.05);g.gain.setValueAtTime(this.vol*.5,t+.3);g.gain.linearRampToValueAtTime(this.vol*.75,t+.42);g.gain.exponentialRampToValueAtTime(.001,t+1.8);s.connect(q);q.connect(g);g.connect(c.destination);this.guarda(s);s.start(t);s.stop(t+1.9);
   },
   siren(n){if(this.deaf)return;this.tone(520,0,.2,{type:'square',vol:.12,to:880,lp:2400});this.tone(880,.2,.2,{type:'square',vol:.12,to:520,lp:2400});if(n===1)this.tone(1175,.45,.3,{type:'square',vol:.14,lp:2600})},
-  splat(){this.noise(0,.16,900,.6,'lowpass',160);this.tone(260,.02,.2,{type:'sine',vol:.35,to:70});this.noise(.18,.1,500,.3,'lowpass',200)},
-  vento(){this.noise(0,1,500,.35,'bandpass',1500);this.noise(.8,1.1,1500,.3,'bandpass',400)},
-  canhao(d=0){this.tone(110,d,.4,{type:'triangle',vol:.8,to:35});this.noise(d,.45,700,.7,'lowpass',80)},
-  fanfare(){[[392,0],[523,.16],[659,.32],[784,.48],[659,.72],[784,.86],[1047,1.05]].forEach(([f,t],i,a)=>{const d=i===a.length-1?.8:.18;this.tone(f,t,d,{type:'sawtooth',vol:.16,lp:2600});this.tone(f/2,t,d,{type:'triangle',vol:.22})})},
+  splat(){if(this.deaf)return;this.noise(0,.16,900,.6,'lowpass',160);this.tone(260,.02,.2,{type:'sine',vol:.35,to:70});this.noise(.18,.1,500,.3,'lowpass',200)},
+  vento(){if(this.deaf)return;this.noise(0,1,500,.35,'bandpass',1500);this.noise(.8,1.1,1500,.3,'bandpass',400)},
+  canhao(d=0){if(this.deaf)return;this.tone(110,d,.4,{type:'triangle',vol:.8,to:35});this.noise(d,.45,700,.7,'lowpass',80)},
+  fanfare(){if(this.deaf)return;[[392,0],[523,.16],[659,.32],[784,.48],[659,.72],[784,.86],[1047,1.05]].forEach(([f,t],i,a)=>{const d=i===a.length-1?.8:.18;this.tone(f,t,d,{type:'sawtooth',vol:.16,lp:2600});this.tone(f/2,t,d,{type:'triangle',vol:.22})})},
   /* Partitura da pista de cada módulo */
   score(m){
     const ev=[];let s=.12;
@@ -674,7 +684,7 @@ const Snd={
     return {ev,total:s+.1};
   },
   /* Imitação do papagaio: mesma forma de um bipe de verdade, com voz esganiçada. Não ocupa o ouvido do Cego. */
-  mimic(m){this.score(m).ev.forEach(e=>{const f=Math.max(300,e.f)*1.12;this.tone(f*.8,.75+e.s,e.d,{type:'sawtooth',vol:.16,to:f*1.25,lp:2600})})},
+  mimic(m){if(this.deaf)return;this.score(m).ev.forEach(e=>{const f=Math.max(300,e.f)*1.12;this.tone(f*.8,.75+e.s,e.d,{type:'sawtooth',vol:.16,to:f*1.25,lp:2600})})},
   clue(m){
     this.init();const sc=this.score(m),v=[];let t=0;
     sc.ev.forEach(e=>{if(!this.deaf)this.tone(e.f,e.s,e.d,e.o);const a=Math.round(e.s*1000);if(v.length)v.push(Math.max(1,a-t));v.push(Math.round(e.d*1000));t=a+Math.round(e.d*1000)});
@@ -693,7 +703,8 @@ const Mic={
 class VoiceCall{
   constructor(onChange){this.onChange=onChange;this.local=null;this.mic=null;this.state='off';this.role=null;this.links=new Map();this.muted=false;this.ptt=Pref.get('ptt','0')==='1';this.talking=false;this.buf=new Float32Array(512)}
   /* Chamar dentro de um toque. Devolve 'mic', 'silent' (Mudo) ou 'denied'/'insecure' (entra só ouvindo). */
-  /* all = Motim ligado: os três abrem o microfone no toque em Pronto, e o Mudo da vez fica com o envio travado. */
+  /* all = Motim ligado: os três abrem o microfone no toque em Pronto. O que se envia é sempre a trilha física
+     do microfone (mantém cancelamento de eco e não depende do AudioContext); o Mudo da vez fica com ela desligada. */
   async open(role,all=false){
     this.close();const ctx=Snd.init();if(!ctx)return this.set('insecure');
     this.role=role;this.all=all;const token=this.token={};
@@ -704,21 +715,21 @@ class VoiceCall{
     try{
       const s=await Mic.open();
       if(this.token!==token){s.getTracks().forEach(t=>t.stop());return 'off'} // trocou de papel ou saiu enquanto o navegador perguntava
-      if(all){this.saida=ctx.createGain();this.saida.gain.value=0;this.envio=ctx.createMediaStreamDestination()}
-      this.mic=s;this.local=all?this.envio.stream:s;this.src=ctx.createMediaStreamSource(s);this.an=ctx.createAnalyser();this.an.fftSize=512;this.src.connect(this.an);if(all){this.src.connect(this.saida);this.saida.connect(this.envio)}
-      s.getAudioTracks()[0].onended=()=>{if(this.mic===s){this.mic=null;this.set('denied')}};
+      this.mic=s;this.local=s;this.src=ctx.createMediaStreamSource(s);this.an=ctx.createAnalyser();this.an.fftSize=512;this.src.connect(this.an); // só o medidor de volume
+      const tr=s.getAudioTracks()[0];if(tr)tr.onended=()=>{if(this.mic===s){this.mic=null;this.set('denied')}};
       this.gate();return this.set('mic');
     }catch(e){if(this.token!==token)return 'off';silent();return this.set('denied')}
   }
   set(s){this.state=s;this.onChange();return s}
-  /* Porteiro do envio: trilha do microfone, ganho de saída e trilha enviada fecham juntos. */
+  /* Porteiro do envio: o Mudo, o microfone silenciado e o botão solto desligam a trilha na origem. */
   gate(){
     const on=this.role!=='mudo'&&!this.muted&&(!this.ptt||this.talking);
     if(this.mic)this.mic.getAudioTracks().forEach(t=>{t.enabled=on});
-    if(this.saida){this.saida.gain.value=on?1:0;this.envio.stream.getAudioTracks().forEach(t=>{t.enabled=on})}
+    Snd.acorda();
   }
-  /* Motim: muda quem fala e o que se ouve sem mexer nas ligações WebRTC. */
-  turn(role){this.role=role;this.talking=false;this.gate();this.links.forEach(L=>this.routeLink(L));this.onChange()}
+  /* Motim: muda quem fala sem mexer nas ligações WebRTC. A escuta é refeita uma vez só, logo depois, por
+     NetCall.setRoster, já com os papéis novos de todo mundo. */
+  turn(role){this.role=role;this.talking=false;this.gate()}
   setMuted(v){this.muted=v;this.gate();this.onChange()}
   setPtt(v){this.ptt=v;this.talking=false;Pref.set('ptt',v?'1':'0');this.gate();this.onChange()}
   talk(v){this.talking=v;this.gate()}
@@ -740,10 +751,12 @@ class VoiceCall{
   /* Matriz de escuta: quem fala × quem ouve. Papel desconhecido = silêncio. */
   route(roles,muffle){this.muffle=muffle;for(const [id,L] of this.links){L.role=roles[id]||null;this.routeLink(L)}}
   routeLink(L){
-    if(!L.src)return;const me=this.role,from=L.role;
+    if(!L.src)return;Snd.acorda();if(L.el&&L.el.paused)L.el.play().catch(()=>{}); // alguns celulares pausam o elemento sozinhos
+    const me=this.role,from=L.role;
     const path=!me||!from||from==='mudo'?'none':me==='surdo'&&from==='cego'?(this.muffle==='silencio'?'none':'muffled'):'clean';
     if(path===L.path)return;L.path=path;
     try{L.src.disconnect(L.lp1)}catch(e){/* não estava ligado */}try{L.src.disconnect(L.gain)}catch(e){/* idem */}try{L.lp2.disconnect(L.gain)}catch(e){/* idem */}
+    L.gain.gain.cancelScheduledValues(0);
     if(path==='clean'){L.src.connect(L.gain);L.gain.gain.value=1}
     if(path==='muffled'){L.src.connect(L.lp1);L.lp2.connect(L.gain);L.gain.gain.value=.55} // dois passa-baixas de 200 Hz em cascata + ganho reduzido
     if(path==='none')L.gain.gain.value=0;
@@ -755,9 +768,9 @@ class VoiceCall{
   levels(){const o={cego:0,surdo:0,mudo:0};if(this.role&&this.live())o[this.role]=this.rms(this.an);for(const L of this.links.values())if(L.role&&L.role!=='mudo')o[L.role]=this.rms(L.an);return o}
   close(){
     this.token=null;[...this.links.keys()].forEach(id=>this.drop(id));
-    if(this.mic)this.mic.getTracks().forEach(t=>{t.onended=null;t.stop()});if(this.src)this.src.disconnect();if(this.saida){this.saida.disconnect();this.envio.stream.getTracks().forEach(t=>t.stop());this.saida=this.envio=null}
-    if(this.sil){this.sil.o.stop();this.sil.o.disconnect();this.sil.g.disconnect();this.sil.dst.stream.getTracks().forEach(t=>t.stop())}
-    this.mic=this.local=this.src=this.an=this.sil=null;this.role=null;this.muted=false;this.talking=false;this.state='off';
+    if(this.mic)this.mic.getTracks().forEach(t=>{t.onended=null;t.stop()});for(const n of [this.src,this.an])if(n)try{n.disconnect()}catch(e){/* já solto */}
+    if(this.sil){try{this.sil.o.stop();this.sil.o.disconnect();this.sil.g.disconnect()}catch(e){/* já parado */}this.sil.dst.stream.getTracks().forEach(t=>t.stop())}
+    this.mic=this.local=this.src=this.an=this.sil=null;this.role=null;this.all=false;this.muted=false;this.talking=false;this.state='off';
   }
 }
 
@@ -772,7 +785,7 @@ class NetCall{
     return new Promise((ok,no)=>{
       const p=new P(id,{...PEER_SERVER,config:ICE_CONFIG,debug:0});let up=false;const t=setTimeout(()=>{if(!up){p.destroy();no(new Error('tempo'))}},15000);
       p.on('open',()=>{if(up)return;up=true;clearTimeout(t);if(this.dead){p.destroy();return no(new Error('saiu'))}this.p=p;this.id=p.id;this.beat=setInterval(()=>this.pulse(),3000);ok(p)});
-      p.on('error',e=>{if(!up){up=true;clearTimeout(t);p.destroy();no(e)}else if(e.type==='peer-unavailable')this.on.lost('sala')});
+      p.on('error',e=>{if(!up){up=true;clearTimeout(t);p.destroy();no(e)}else if(e.type==='peer-unavailable'){this.on.lost('sala');if(this.semPar&&String(e.message).includes(this.hostId))this.semPar(e)}});
       p.on('disconnected',()=>{if(up&&!this.dead&&!p.destroyed)setTimeout(()=>{if(!this.dead&&!p.destroyed&&p.disconnected)p.reconnect()},1500)});
       p.on('connection',c=>this.wire(c));
       p.on('call',c=>{const r=this.roster.find(x=>x.id===c.peer);if(this.voice.local&&r){this.voice.bind(c.peer,c);c.answer(this.voice.local);this.reroute()}else c.close()});
@@ -781,7 +794,15 @@ class NetCall{
   async host(){for(let i=0;i<5;i++){const code=NetCall.code();try{await this.peer(ROOM_PREFIX+code);this.isHost=true;return code}catch(e){if(e.type!=='unavailable-id')throw e}}throw new Error('sem código livre')}
   async hostAs(id){await this.peer(id);this.isHost=true}
   async join(code){this.hostId=ROOM_PREFIX+code;if(!this.p)await this.peer('bam-'+uid());return this.dial()}
-  dial(){return new Promise((ok,no)=>{const c=this.p.connect(this.hostId,{reliable:true,serialization:'json'});const t=setTimeout(()=>{c.close();no(new Error('tempo'))},12000);c.on('open',()=>{clearTimeout(t);ok()});this.wire(c)})}
+  /* Resolve ou rejeita uma vez só, e o relógio de 12 s nunca sobra para trás. */
+  dial(){
+    return new Promise((ok,no)=>{
+      const c=this.p&&this.p.connect(this.hostId,{reliable:true,serialization:'json'});if(!c)return no(new Error('sem servidor'));
+      let done=false;const fim=(f,v)=>{if(done)return;done=true;clearTimeout(t);if(this.semPar===falta)this.semPar=null;f(v)},falta=e=>{fim(no,e);c.close()};
+      const t=setTimeout(()=>falta(new Error('tempo')),12000);this.semPar=falta;
+      c.on('open',()=>fim(ok));c.on('close',()=>fim(no,new Error('fechou')));c.on('error',e=>fim(no,e));this.wire(c);
+    });
+  }
   wire(c){
     const open=()=>{const old=this.conns.get(c.peer);if(old&&old.c!==c)old.c.close();this.conns.set(c.peer,{c,seen:now()});this.on.open(c.peer)};
     if(c.open)open();else c.on('open',open);
@@ -844,7 +865,10 @@ class Room{
     if(this.isHost){if(id===this.link)return this.eloCaiu();return this.left(id)}
     if(this.over||id!==this.net.hostId)return;this.on.notice('caiu');this.redial();
   }
-  redial(){clearTimeout(this.rt);if(this.over)return;if((this.retry=(this.retry||0)+1)>12)return this.on.notice('host');this.rt=setTimeout(()=>{if(!this.over)this.net.dial().catch(()=>this.redial())},1800)}
+  redial(){clearTimeout(this.rt);if(this.over)return;
+    if(!this.retry)this.retryAt=now();this.retry=(this.retry||0)+1;const s=(now()-this.retryAt)/1000,L=this.lobby;
+    if(L&&L.ship==='b'&&!L.started&&s>18)return this.on.notice('voltaA');   // líder do Navio B sumiu no lobby: todos voltam pelo código
+    if(this.retry>12&&s>150)return this.on.notice('host');this.rt=setTimeout(()=>{if(!this.over)this.net.dial().catch(()=>this.redial())},1800)}
   data(id,m){
     if(this.isHost)return id===this.link?this.fromLink(m):this.fromGuest(id,m);
     if(id!==this.net.hostId)return;
@@ -856,7 +880,7 @@ class Room{
     if(this.spec&&(m.ship||'a')===this.focus){if(m.t==='sv'){if(m.v)this.on.view(m.v);m.ev.forEach(f=>this.on.fx(f))}if(m.t==='sb')this.on.fx({type:'board',op:{k:'lote',zera:m.zera,ops:m.ops}})}
     if(m.t==='navio')this.on.notice('navio',m);
     if(m.t==='full'){this.over=true;this.on.notice(m.w||'cheia')}
-    if(m.t==='bye'){this.over=true;this.on.notice('host')}
+    if(m.t==='bye'){this.over=true;const L=this.lobby;this.on.notice(L&&L.ship==='b'&&!L.started?'voltaA':'host')}
   }
   /* ----- lado do anfitrião ----- */
   toHost(m){if(this.isHost)this.fromGuest(this.net.id,m);else this.net.send(this.net.hostId,m)}
@@ -919,7 +943,7 @@ class Room{
   setLobby(L){
     const antes=this.lobby&&this.antes;this.lobby=L;const me=this.me,V=this.voice,novo=me&&(me.spec?'spec':me.role);this.antes=novo;
     if(V.state!=='off'){
-      if(me&&me.role&&V.all&&L.motim&&L.started){if(V.role!==me.role)V.turn(me.role)}      // Motim: mesma ligação, papel novo
+      if(me&&me.role&&V.all&&L.motim&&L.started){if(V.role!==me.role)V.turn(me.role)}      // Motim: papel e trava primeiro; a escuta vem no setRoster abaixo
       else if(!me||me.role!==V.role||!!L.motim!==!!V.all)V.close();                         // trocou de papel no lobby: corta tudo antes de religar
     }
     this.net.setRoster(L.players.filter(p=>p.on&&p.role&&!p.spec&&p.aud!=='off').map(p=>({id:p.id,role:p.role})),L.muffle,L.motim&&L.started);
@@ -970,7 +994,7 @@ class Room{
     this.nB=(this.nB||0)+1;this.reserva={at:now(),vaga:this.lobby.code+'-B'+this.nB,k:uid()};this.net.send(id,{t:'navio',lead:true,vaga:this.reserva.vaga,k:this.reserva.k});
   }
   eloChegou(id,m){
-    if(this.ship!=='a'||!this.reserva||m.k!==this.reserva.k||m.ver!==VERSION){this.net.send(id,{t:'bye'});return this.net.kick(id)}
+    if(this.ship!=='a'||!this.reserva||m.k!==this.reserva.k||m.ver!==VERSION){this.net.send(id,{t:'velho'});return this.net.kick(id)}
     this.link=id;this.dito='';this.rv.on=true;this.lobby.players=this.lobby.players.filter(p=>p.id!==id);this.share();this.retoma();if(this.pediu)this.elo({t:'quero',on:true});
   }
   eloCaiu(){
@@ -1003,7 +1027,8 @@ class Room{
     if(m.t==='lobby'&&B)return this.endMatch();
     if(m.t==='quero'&&B){this.querem=!!m.on;this.novaPlateia=true;return}
     if((m.t==='sv'||m.t==='sb')&&!B){this.specs().filter(p=>p.foco==='b').forEach(p=>{p.novo=false;this.net.send(p.id,m)});return}
-    if(m.t==='bye'){this.adeus=B;return this.abandono()}
+    if(m.t==='velho'&&B&&!L.started){this.adeus=true;return this.on.notice('voltaA')} // outro líder já assumiu: leva a tripulação de volta ao código
+    if(m.t==='bye'||m.t==='velho'){this.adeus=B;return this.abandono()}
     if(m.id!==this.id)return;
     if(m.t==='st'){const {t,...st}=m;this.rv.st=st;this.pushDuel();if(st.over)this.apura(B?'a':'b',st)}
     if(m.t==='sab'&&this.g)this.g.sabotage(m.kind);
@@ -1038,7 +1063,7 @@ class Room{
   }
   /* ----- ações da interface ----- */
   setRole(role){if(this.role===role)return;this.voice.close();this.toHost({t:'role',role})}
-  async setReady(){const role=this.role,all=!!this.lobby.motim;if(!role)return;const s=await this.voice.open(role,all);if(s==='off'||!this.role)return;if(this.role!==role){if(!all||!this.lobby.started)return;this.voice.turn(this.role)}this.toHost({t:'aud',s,muted:this.voice.muted});return s}
+  async setReady(){const role=this.role,all=!!this.lobby.motim;if(!role)return;const s=await this.voice.open(role,all);if(s==='off'||!this.role)return;if(all!==!!this.lobby.motim)return this.voice.close();if(this.role!==role){if(!all||!this.lobby.started)return;this.voice.turn(this.role)}this.toHost({t:'aud',s,muted:this.voice.muted});return s}
   unready(){this.voice.close();this.toHost({t:'unready'})}
   setMuted(v){this.voice.setMuted(v);this.toHost({t:'aud',s:this.voice.state,muted:v})}
   setMuffle(v){this.toHost({t:'muffle',v})}setDiff(v){this.toHost({t:'diff',v})}setParrot(v){this.toHost({t:'parrot',v})}
@@ -1230,7 +1255,7 @@ class Chalk{
   mount(cv){
     this.board.mount(cv);this.pid=null;
     const P=e=>{const b=cv.getBoundingClientRect(),f=(v)=>Math.max(-50,Math.min(1050,Math.round(v*1000)));return [f((e.clientX-b.left)/b.width),f((e.clientY-b.top)/b.height)]};
-    cv.addEventListener('pointerdown',e=>{if(this.pid!==null)return;e.preventDefault();this.pid=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(_){/* segue sem captura */}this.id=++this.n;const p=P(e);this.pts=[...p,p[0]+1,p[1]];this.flush();Snd.play('chalk')});
+    cv.addEventListener('pointerdown',e=>{if(this.pid!==null)return;e.preventDefault();this.pid=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(_){/* segue sem captura */}this.id=++this.n;const p=P(e);this.pts=[...p,p[0]>=1050?p[0]-1:p[0]+1,p[1]];this.flush();Snd.play('chalk')});
     cv.addEventListener('pointermove',e=>{if(e.pointerId!==this.pid)return;const p=P(e),l=this.pts;if(Math.abs(p[0]-l[l.length-2])+Math.abs(p[1]-l[l.length-1])<5)return;l.push(...p);if(l.length>=200)this.flush();else if(!this.tm)this.tm=setTimeout(()=>this.flush(),60)});
     const fim=e=>{if(e.pointerId!==this.pid)return;this.flush();this.pid=null};cv.addEventListener('pointerup',fim);cv.addEventListener('pointercancel',fim);
   }
@@ -1366,7 +1391,7 @@ class SceneManager{
     if(bg){g.beginPath();if(g.roundRect)g.roundRect(4,4,w-8,h-8,round);else g.rect(4,4,w-8,h-8);g.fillStyle=bg;g.fill();if(edge){g.lineWidth=8;g.strokeStyle=edge;g.stroke()}}
     g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';const lines=[].concat(txt);
     const base=icon?h*.84:h/2;lines.forEach((l,i)=>{g.font=`700 ${size}px Fredoka,Nunito,system-ui,sans-serif`;g.fillText(l,w/2,base+(i-(lines.length-1)/2)*size*1.08+3)});
-    if(icon){const s=Math.min(w*.8,h*.68),im=new Image();im.onload=()=>{if(this.dead)return;g.drawImage(im,(w-s)/2,h*.05,s,s);t.needsUpdate=true;if(!this.raf)this.draw()};
+    if(icon){const s=Math.min(w*.8,h*.68),im=new Image();im.onload=()=>{if(this.dead||!this.tex.has(t))return;g.drawImage(im,(w-s)/2,h*.05,s,s);t.needsUpdate=true;if(!this.raf)this.draw()};
       im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 24 24">${icon}</svg>`)}
   })}
   tag(p,tex,w,h,pos,rot=[0,0,0]){return this.add(p,new this.T.PlaneGeometry(w,h),this.own(tex,true,{transparent:true,depthWrite:false}),pos,rot)}
@@ -1874,7 +1899,7 @@ function kickCls(el,c){if(!el)return;el.classList.remove(c);void el.offsetWidth;
 
 /* ---------- telas fora da partida ---------- */
 const segDiff=(on,dis)=>`<div class="seg" role="group" aria-label="Dificuldade">${Object.entries(DIFF).map(([k,d])=>`<button data-a="diff" data-v="${k}" class="${on===k?'on':''}" aria-pressed="${on===k}" ${dis?'disabled':''}>${d.sub}<small>${qtdMods(k)} módulos</small></button>`).join('')}</div>`;
-const diffTxt=k=>{const d=DIFF[k];return `${Math.floor(d.tempo/60)}min${d.tempo%60||''}, ${d.erros} erro${d.erros>1?'s':''} tolerado${d.erros>1?'s':''}${d.vira?' e regras que mudam a resposta':''}.`};
+const diffTxt=k=>{const d=DIFF[k];return `${Math.floor(d.tempo/60)}min${d.tempo%60?pad2(d.tempo%60):''}, ${d.erros} erro${d.erros>1?'s':''} tolerado${d.erros>1?'s':''}${d.vira?' e regras que mudam a resposta':''}.`};
 function httpsWarn(){return Mic.secure()?'':'<div class="warn">O microfone só funciona em endereço https:// (ou localhost). Aqui você consegue entrar e jogar, mas sem falar.</div>'}
 function menu(){
   U.scr='menu';U.built='';
@@ -1926,7 +1951,7 @@ function lobby(){
   <div class="cards">${cards}</div>
   <div class="under"><div class="col">${manda?segDiff(L.diff,L.started):''}<div class="hint">${regrasTxt(L)}</div>${D?`<div class="rivais">${selo(L.ship==='a'?'b':'a')}<div class="g"><b>${NAVIO[L.ship==='a'?'b':'a'].nome}</b><small>${!L.rival.on?(L.ship==='a'?'Esperando alguém escolher o Navio B com o mesmo código':'Sem contato, tentando de novo'):L.rival.crew.map((x,i)=>ROLE[ROLES[i]].curto+(x===2?' pronto':x?' escolhendo o áudio':' livre')).join(' · ')}</small></div></div>`:''}
    <div class="ops"><div><div class="lbl">Surdo ouve o Cego</div><div class="seg">${[['abafado','Abafado'],['silencio','Nada']].map(([k,t])=>`<button data-a="muffle" data-v="${k}" class="${L.muffle===k?'on':''}" aria-pressed="${L.muffle===k}" ${canMuf?'':'disabled'}>${t}</button>`).join('')}</div></div><div><div class="lbl">Motim e Maldições</div><button class="btn perg" style="width:100%" data-a="sheet">${manda&&!L.started?'Escolher regras':'Ver regras'}</button></div></div></div>
-   <div class="col">${sem}${pronto}${!me.ready&&!me.spec&&!host&&!D?`<button class="btn perg" data-a="spec" ${plat>=MAX_SPEC?'disabled':''}>${plat>=MAX_SPEC?'Plateia cheia (4 de 4)':'Só assistir como espectador'}</button>`:''}${D&&!me.ready&&!me.spec&&!(host&&L.ship==='a')&&!L.started?'<button class="btn perg" data-a="docas">Trocar de navio</button>':''}${plat?`<div class="hint" style="text-align:center">${plat} espectador${plat>1?'es':''} na plateia</div>`:''}<div class="hint" style="text-align:center">Use fones de ouvido: sem eles, o som da bomba e as vozes vazam para os microfones.</div></div></div></div>${U.sheet?folha(L,manda&&!L.started):''}`;
+   <div class="col">${sem}${pronto}${!me.ready&&!me.spec&&!host&&!D?`<button class="btn perg" data-a="spec" ${plat>=MAX_SPEC?'disabled':''}>${plat>=MAX_SPEC?'Plateia cheia (4 de 4)':'Só assistir como espectador'}</button>`:''}${D&&!me.ready&&!me.spec&&!host&&L.ship==='a'&&!L.started?'<button class="btn perg" data-a="docas">Trocar de navio</button>':''}${D&&L.ship==='b'&&!L.started&&!me.ready?`<div class="hint" style="text-align:center">Para mudar de navio, toque em Sair e entre de novo com o código ${L.code}.</div>`:''}${plat?`<div class="hint" style="text-align:center">${plat} espectador${plat>1?'es':''} na plateia</div>`:''}<div class="hint" style="text-align:center">Use fones de ouvido: sem eles, o som da bomba e as vozes vazam para os microfones.</div></div></div></div>${U.sheet?folha(L,manda&&!L.started):''}`;
   if($('.regras'))$('.regras').scrollTop=rola;
   wakeBtn();
 }
@@ -1941,7 +1966,7 @@ async function join(){
 }
 /* Navio B: sai da sala do A e abre (ou entra em) a sala do outro navio. O código que as pessoas usam continua o mesmo. */
 async function paraB(m){
-  const velho=U.net,cod=velho.lobby.code;velho.leave();U.busy='nave';const R=U.net=new Room(handlers());app.innerHTML=`<div class="screen"><h2 style="text-align:center;font-size:30px">Subindo no Navio B…</h2></div>`;U.scr='menu';
+  const velho=U.net,cod=velho.lobby.code;velho.leave();U.code=cod;U.busy='nave';const R=U.net=new Room(handlers());app.innerHTML=`<div class="screen"><h2 style="text-align:center;font-size:30px">Subindo no Navio B…</h2></div>`;U.scr='menu';
   try{if(m.lead)await R.lead(cod,m.vaga,m.k);else await R.enter(m.vaga);U.busy=false;if(U.net===R&&U.scr==='menu')lobby()}catch(e){U.code=cod;fail(R,'Não consegui abrir o Navio B. Entre de novo com o código '+cod+'.')}
 }
 function fail(R,msg){R.leave();if(U.net!==R)return;U.net=null;U.busy=false;U.err=msg;menu()}
@@ -1960,7 +1985,7 @@ function handlers(){
       if(L.started&&papel){
         if(L.intro){if(U.scr!=='intro')intro();return}
         if(U.scr==='game'&&!U.endT2&&U.view&&U.view.me!==papel){         // Motim: apaga a tela antiga antes de receber a nova
-          letGo(true);closeGame();U.view=null;U.scr='troca';U.turned=true;app.innerHTML=cartaz(papel,'Motim!');return}
+          letGo(true);closeGame();Snd.papel(papel);U.view=null;U.scr='troca';U.turned=true;app.innerHTML=cartaz(papel,'Motim!');return}
         if(U.scr==='game'){hudVoices();layer()}else if(U.scr==='lobby'||U.scr==='menu'&&!U.busy){U.view=null;lobby()}
         return}
       if(!L.started&&['game','end','intro','troca'].includes(U.scr)){N.stopVoice();closeGame();U.view=null;U.duel=null;return lobby()}
@@ -1970,7 +1995,8 @@ function handlers(){
     duel:mine(d=>onDuel(d)),
     voice:mine(()=>{if(U.scr==='game')hudVoices()}),
     notice:mine((w,arg)=>{
-      if(w==='sala'){if(U.busy==='join')fail(U.net,`Não encontrei a sala ${U.code}. Confira o código com quem criou.`);return}
+      if(w==='sala'){if(U.busy==='join')fail(U.net,`Não encontrei a sala ${U.code}. Confira o código com quem criou.`);else if(U.busy==='nave')fail(U.net,`O Navio B não respondeu. Entre de novo com o código ${U.code}.`);return}
+      if(w==='voltaA'){const cod=L0().code;quit();U.code=cod;menu();join().then(()=>{if(U.net)toast('O líder do Navio B saiu ou caiu. Escolha o navio de novo.',5000)});return}
       if(w==='cheia')return fail(U.net,L0().ship==='b'?'O Navio B já tem três tripulantes.':'Essa sala está cheia.');
       if(w==='plateia')return fail(U.net,'A plateia está cheia: a sala já tem 3 jogadores por navio e 4 espectadores. Tente de novo quando alguém sair.');
       if(w==='navio'){const m=arg||{};if(m.vaga)return paraB(m);if(m.plateia)return toast('A plateia já tem 4 espectadores.');if(m.andando)return toast('O duelo já começou. Você pode assistir como espectador.');const N=U.net;toast('Alguém está abrindo o Navio B. Só um instante…');clearTimeout(U.navT);U.navT=setTimeout(()=>{if(U.net===N&&N.me&&N.me.doca)N.toShip('b')},1800);return}
@@ -2004,7 +2030,7 @@ function onView(v){
 const playing=()=>U.view&&U.view.status==='play'&&!U.gone&&U.scr==='game';
 const remain=()=>{const v=U.view;return v.frozen?v.rem:Math.max(0,v.rem-(now()-U.at))};
 function game(){
-  const v=U.view,me=v.me;closeGame();U.scr='game';U.built=me;U.endT2=false;U.role=me;Snd.deaf=me==='surdo';
+  const v=U.view,me=v.me;closeGame();U.scr='game';U.built=me;U.endT2=false;U.role=me;Snd.papel(me);
   const tr=U.net.training,L=tr?null:U.net.lobby,D=L&&L.duel,sp=me==='spec',P=sp?'surdo':me,nv=D&&(sp?U.net.focus:L.ship);app.classList.toggle('storm',!!v.storm);app.classList.toggle('curto',!!v.short);
   app.innerHTML=`<div id="game" class="${D?'g-duelo':''}"><div id="hud"><div class="zl">${tr?ROLES.map(r=>`<button class="seat ${r===me?'on':''}" data-a="swap" data-v="${r}" aria-label="Ver como ${ROLE[r].tit}" aria-pressed="${r===me}">${fa(r)}</button>`).join(''):sp?'':`<span class="fa me" ${D?`style="border-color:${NAVIO[nv].cor}"`:''}>${avatar(me)}</span>`}${sp?`<b class="esp">${D?selo(nv)+NAVIO[nv].nome:'Assistindo'}</b>`:D?`<span class="rv" id="rival"></span>`:`<b>${ROLE[me].tit}</b>`}</div>
    <div class="zc">${veBomba()?'<div id="timer" role="timer">00:00</div><div class="fuses" id="errs"></div>':tr&&me==='cego'?'<span class="pill">Treino</span>':me==='mudo'?knockBtn():''}</div><div class="zr" id="vozes"></div></div>
@@ -2043,7 +2069,7 @@ function hudVoices(){
   if(N.spec){z.innerHTML=`<button class="ib" data-a="leave" aria-label="Sair" style="width:auto;flex:0 0 auto;padding:0 12px;font-weight:700">Sair</button>`;return}
   if(N.training){z.innerHTML=`<button class="ib" data-a="pause" aria-label="Pausar">${ui('pause',22)}</button>`;return}
   const L=N.lobby,V=N.voice,me=N.role,mudo=me==='mudo',on=V.state==='mic';
-  z.innerHTML=ROLES.map(r=>{const p=L.players.find(x=>x.role===r&&x.on),fala=r!=='mudo'&&p&&p.aud==='mic'&&!p.muted;return `<span class="vo ${p?'':'off'}" id="vo-${r}" title="${ROLE[r].tit}">${fa(r)}${fala||r==='mudo'&&p?'':`<i><svg width="12" height="12" viewBox="0 0 24 24" aria-label="Sem voz">${U_IC.mic}${U_IC.off}</svg></i>`}</span>`}).join('')+
+  z.innerHTML=ROLES.map(r=>{const p=L.players.find(x=>x.role===r&&x.on),fala=r!=='mudo'&&p&&p.aud==='mic'&&!p.muted;return `<span class="vo ${p?'':'off'}" id="vo-${r}" title="${ROLE[r].tit}">${fa(r)}${fala||r==='mudo'&&p&&!L.motim?'':`<i><svg width="12" height="12" viewBox="0 0 24 24" aria-label="Sem voz">${U_IC.mic}${U_IC.off}</svg></i>`}</span>`}).join('')+
    (mudo?'':on&&V.ptt?`<button class="ib" id="ptt" style="touch-action:none" aria-label="Segure para falar">${micIcon(true)}</button>`:`<button class="ib ${on&&!V.muted?'live':'mut'}" data-a="mute" aria-label="${!on?'Microfone indisponível':V.muted?'Ligar microfone':'Silenciar microfone'}">${micIcon(on&&!V.muted)}</button>`)+
    `<button class="ib" data-a="pause" aria-label="Pausar">${ui('pause',22)}</button>`;
 }
@@ -2087,7 +2113,7 @@ function rivalUi(o){
 }
 const cartaz=(papel,t)=>`<div class="cartaz">${papel==='spec'?'':`<div class="bigav">${fa(papel)}</div>`}<div><h2>${t}</h2>${papel==='spec'?'<p>Os papéis giraram.</p>':`<p>Agora você é o <b>${ROLE[papel].curto}</b></p><small>${ROLE[papel].missao}</small>`}</div></div>`;
 function intro(){
-  closeGame();U.scr='intro';U.view=null;U.duel=null;U.sheet=false;Snd.deaf=U.net.role==='surdo';
+  closeGame();U.scr='intro';U.view=null;U.duel=null;U.sheet=false;Snd.papel(U.net.role);
   app.innerHTML=`<div id="intro"><canvas></canvas><div class="tit"><span style="--c:${NAVIO.a.cor}">NAVIO A</span><i>vs</i><span style="--c:${NAVIO.b.cor}">NAVIO B</span><b>Desarme primeiro!</b></div><button class="pular" data-a="pular">Pular</button></div>`;
   U.intro=new DuelIntro($('#intro canvas'));U.introT=setTimeout(preparar,ABERTURA-700);
 }
@@ -2225,7 +2251,7 @@ function letGo(cancel){if(U.press===null)return;U.press=null;clearInterval(U.his
 const CLICK={
   diff(v){if(U.scr==='lobby')return U.net.setDiff(v);U.diff=v;Pref.set('diff',v);U.code=($('#code')||{value:''}).value.toUpperCase().replace(/[^A-Z0-9]/g,'');menu()},
   create(){create(false)},createduel(){create(true)},nave(v){U.net.toShip(v)},spec(){U.net.toSpec()},sheet(){U.sheet=!U.sheet;lobby()},pular(){preparar()},
-  docas(){const R=U.net,cod=R.lobby.code;if(!R.isHost&&R.lobby.ship==='a'){R.voice.close();return R.toHost({t:'docas'})}quit();U.code=cod;menu();join()},
+  docas(){const R=U.net;if(R.isHost||L0().ship!=='a')return;R.voice.close();R.toHost({t:'docas'})},
   motim(v){U.net.setMotim(v==='1')},curse(v){const [k,x]=v.split(':');U.net.setCurse(k,x==='1')},
   foco(){const N=U.net,v=N.focus==='a'?'b':'a';closeGame();U.view=null;U.scr='troca';app.innerHTML=`<div class="screen"><h2 style="text-align:center;font-size:30px">Indo para o ${NAVIO[v].nome}…</h2><button class="btn perg" data-a="leave" style="justify-self:center">Sair</button></div>`;N.setFocus(v)},
   train(){Snd.init();U.err='';U.net=new Training(handlers());U.view=null;U.net.start(U.diff)},
