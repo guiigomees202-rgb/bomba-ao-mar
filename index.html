@@ -213,6 +213,46 @@ table.man{width:100%;flex:1;border-collapse:separate;border-spacing:3px;table-la
 @media(max-height:400px){.man.order{border-spacing:3px 2px}.man.order .cell{min-height:29px;border-radius:9px}.man.order .cell svg{width:24px;height:24px}.man.order th{height:22px}.man.safe .cell{min-height:32px}.vira{margin:1px 3px;padding:2px 26px 2px 6px;font-size:11.5px}.pg.r{padding:2px 5px}.man .cell{min-height:38px}}
 .man.safe th>div{gap:2px}@media(max-width:700px){.man.safe th small{font-size:10.5px}}
 @media(orientation:portrait) and (max-width:639px){.p-cego.many{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}.p-cego.many #lista{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:44px}.duo.quatro{grid-template-columns:1fr 1fr}.man.order .cell{gap:2px}.man.order .cell svg{width:21px;height:21px}#mtabs.many .mt{letter-spacing:-.03em}}
+
+/* ===================== v5: duelo, motim, maldições e plateia ===================== */
+.selo{display:inline-grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:3px solid var(--ink);border-radius:50%;vertical-align:middle}
+.top h2.nv{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.frota{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}.vs{font-family:var(--tit);font-size:38px;color:var(--ouro);text-shadow:0 3px 0 var(--ink)}
+.navio{border:4px solid var(--ink);border-radius:18px;background:linear-gradient(var(--c) 0 38%,var(--perg) 38%);color:var(--tinta);padding:9px;box-shadow:0 5px 0 var(--ink);display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;text-align:left}.navio .selo{background:#fff!important}.navio h3{font-size:27px}.navio:disabled{filter:grayscale(.6) brightness(.8);cursor:default}
+.vagas{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding-top:9px}.vagas span{text-align:center}.vagas .fa{height:64px;border:3px solid var(--ink)}.vagas .fa svg{height:100%;margin:0 auto}.vagas .livre .fa{filter:grayscale(1) opacity(.45)}.vagas small{font-weight:700;font-size:12px}
+.rivais{display:flex;align-items:center;gap:8px;background:#0006;border:2px solid var(--ink);border-radius:12px;padding:5px 8px}.rivais small{display:block;font-size:12px;line-height:1.2}
+.regras{max-width:760px;gap:8px}.regras .top h2{text-align:left}.regras h3{font-size:22px}.rg{display:grid;grid-template-columns:minmax(0,1fr) 208px;gap:10px;align-items:center;border-top:2px solid #24171022;padding-top:7px}.rg small{display:block;font-size:12.5px;line-height:1.25}.rg .seg button:not(.on){color:#fff}.rg .seg button.on{background:var(--ouro)}
+.rv{display:flex;align-items:center;gap:5px;min-width:0;background:#0007;border:2px solid var(--c);border-radius:10px;padding:2px 8px 2px 5px;line-height:1.1;font-size:14px;height:40px}.rv span{min-width:0;white-space:nowrap}.rv small{display:block;font-size:11px}.rv svg{flex:0 0 20px}.rv.fora{opacity:.7;border-style:dashed}
+.rv.boa{animation:rvb .8s}.rv.ruim{animation:rvr .8s}@keyframes rvb{20%{background:var(--verde);transform:scale(1.12)}}@keyframes rvr{20%{background:var(--verm);transform:scale(1.12)}}
+.zl .esp{display:flex;align-items:center;gap:6px}
+.p-spec .loro,.p-spec #tinta{pointer-events:none}#placar{display:flex;flex-direction:column;gap:5px;flex:0 1 auto;min-height:0;overflow:hidden}#placar>div{display:flex;align-items:center;gap:6px;background:#0006;border:2px solid #0000;border-left:6px solid var(--c);border-radius:9px;padding:3px 6px;font-size:14px;line-height:1.12}#placar>div.on{background:#000a}#placar small{display:block;font-size:11.5px}#placar svg{flex:0 0 20px}
+.p-spec #side .btn{font-size:14px;padding:4px 5px;position:relative;z-index:9}
+.aviso{position:absolute;left:50%;top:calc(60px + env(safe-area-inset-top));transform:translateX(-50%);z-index:19;background:var(--ink);border:2px solid var(--ouro);border-radius:12px;padding:6px 14px;font-weight:700;pointer-events:none}
+#intro{position:absolute;inset:0;overflow:hidden;background:#17324f}#intro canvas{width:100%;height:100%;display:block}
+#intro .tit{position:absolute;left:0;right:0;top:7%;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 16px;font-family:var(--tit);text-shadow:-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink),3px 3px 0 var(--ink),0 5px 0 var(--ink);animation:titulo .5s .7s cubic-bezier(.3,1.7,.5,1) backwards}@keyframes titulo{from{transform:scale(0) rotate(-8deg)}}
+.tit span{font-size:clamp(34px,8vw,76px);line-height:1;color:var(--c)}.tit i{font-style:normal;font-size:clamp(24px,5vw,46px)}.tit b{flex:0 0 100%;text-align:center;font-weight:400;font-size:clamp(22px,4vw,38px);letter-spacing:.05em;animation:titulo .4s 1.5s cubic-bezier(.3,1.7,.5,1) backwards}
+.pular{position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));min-height:44px;padding:0 18px;border-radius:12px;background:#0007;border:2px solid #fff8;font-weight:700}
+.cartaz{display:flex;align-items:center;justify-content:center;gap:18px;max-width:640px;margin:0 auto}.cartaz .bigav{margin:0;flex:0 0 116px}.cartaz h2{font-size:38px;color:var(--ouro);text-shadow:0 3px 0 var(--ink)}.cartaz p{font-size:20px;line-height:1.3;margin:4px 0}.cartaz small{font-size:14px;line-height:1.3;display:block}
+#app>.cartaz{height:100%}.prep{animation:popin2 .3s}
+#motim{position:absolute;inset:0;z-index:28;pointer-events:none;display:flex;justify-content:center}#motim.conta{align-items:flex-start;padding-top:62px;box-shadow:inset 0 0 0 10px var(--verm);animation:popin2 .1s}#motim.conta div{background:var(--verm);border:4px solid var(--ink);border-radius:16px;padding:2px 20px;font-family:var(--tit);font-size:32px;letter-spacing:.04em;height:max-content;animation:alvo2 .25s infinite alternate}#motim b{color:#FFE27A;font-weight:400;font-size:42px}@keyframes alvo2{to{transform:scale(1.06)}}
+#motim.vez{align-items:center;background:#0c2c3fe0;animation:some 1.5s forwards}@keyframes some{0%{opacity:0}10%,75%{opacity:1}100%{opacity:0}}
+#tinta{position:absolute;inset:0;z-index:6;touch-action:none;cursor:pointer}#tinta svg,#respingo svg{position:absolute;animation:splat .28s cubic-bezier(.3,1.8,.5,1) backwards}#tinta svg.sai{transition:opacity .18s,transform .18s;opacity:0;transform:scale(.6)}#respingo{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}@keyframes splat{from{transform:scale(0)}}
+.vento .pg.r,.vento .pg.l{animation:vento .55s infinite alternate ease-in-out;transform-origin:0 50%}.vento .pg.l{animation-direction:alternate-reverse;transform-origin:100% 50%}@keyframes vento{from{transform:rotate(-1.6deg) skewY(-1.2deg)}to{transform:rotate(1.7deg) skewY(1.4deg)}}
+/* Tempestade: o cenário balança; a lousa e os botões do Cego quase não saem do lugar */
+.storm .p-mudo #book{animation:mar 3.4s infinite ease-in-out}.storm .p-cego #tato{animation:mar2 3.4s infinite ease-in-out}@keyframes mar{0%,100%{transform:rotate(-.7deg) translateY(-2px)}50%{transform:rotate(.7deg) translateY(2px)}}@keyframes mar2{0%,100%{transform:translate(-2px,-1px)}50%{transform:translate(2px,1px)}}
+#raio{position:absolute;inset:0;z-index:18;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px 26px #dff3ff,inset 0 0 0 5px #fff}#raio.on{animation:raio .75s}@keyframes raio{0%{opacity:.95}12%{opacity:.1}22%{opacity:.85}40%{opacity:.15}48%{opacity:.5}100%{opacity:0}}
+.curto.low #vig{opacity:1;box-shadow:inset 0 0 110px 26px #ff2a1fdd;animation:brasa .4s infinite alternate}.curto #vig{opacity:.28}@keyframes brasa{to{opacity:.6}}
+.perdeu{filter:grayscale(.7);transition:filter .6s}
+.pl{display:grid;grid-template-columns:36px minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:7px;align-items:center;background:var(--perg);color:var(--tinta);border:3px solid var(--ink);border-left:9px solid var(--c);border-radius:12px;padding:4px 8px;font-size:12.5px;line-height:1.1}.pl span b{display:block;font-size:19px}.pl.vence{outline:4px solid var(--ouro)}
+@media(max-height:430px){.cartaz h2{font-size:30px}.cartaz p{font-size:17px}.vagas .fa{height:48px}.navio h3{font-size:22px}.rg small{font-size:11.5px}.regras .btn{min-height:40px}.duelo h1{font-size:clamp(28px,5.2vw,46px)}}
+@media(max-width:700px){.rv small{max-width:104px;overflow:hidden;text-overflow:ellipsis}.rg{grid-template-columns:minmax(0,1fr) 172px}}
+@media(orientation:portrait) and (max-width:639px){.frota{grid-template-columns:minmax(0,1fr)}.vs{text-align:center}.rg{grid-template-columns:minmax(0,1fr)}.cartaz{flex-direction:column;text-align:center}.ops{grid-template-columns:1fr 1fr}.pl{grid-template-columns:36px minmax(0,1.2fr) repeat(3,minmax(0,.8fr))}.rv{padding:2px 5px}.zl{min-width:0}}
+@media(prefers-reduced-motion:reduce){.vento .pg.r,.vento .pg.l,.storm .p-mudo #book,.storm .p-cego #tato,#motim.conta div{animation:none}}
+.rv i,#placar i{flex:0 0 25px;width:25px;height:25px;border-radius:50%;border:2px solid var(--ink);background:var(--c);display:grid;place-items:center}.rv i svg,#placar i svg{width:17px;height:17px}
+@media(max-height:430px){.p-duelo #slate:not(.big){width:72%;align-self:center}.p-duelo #side{gap:5px;padding:6px}}
+.rv u{text-decoration:none}#game{grid-template-columns:minmax(0,1fr)}
+@media(orientation:portrait) and (max-width:639px){.g-duelo .zl .rv b,.zl .esp{display:block}.g-duelo .zl .fa.me,.g-duelo .rv u{display:none}.g-duelo #hud{gap:5px;padding:0 5px}.g-duelo .zl,.g-duelo .zr{gap:4px}.g-duelo .ib{width:42px;flex-basis:42px}.g-duelo .knock span{font-size:14px}.g-duelo .zc .knock{padding:0 6px}.g-duelo #timer{width:78px;font-size:23px}.zl .esp{display:flex;font-size:13px}.rv.fora small{max-width:52px}}
+@media(orientation:portrait) and (max-width:639px){.g-duelo .zc .knock span{display:none}.g-duelo .vo,.g-duelo .vo .fa{width:28px;height:28px;flex-basis:28px}.pl{grid-template-columns:36px minmax(0,1fr) auto auto auto;font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -221,9 +261,9 @@ table.man{width:100%;flex:1;border-collapse:separate;border-spacing:3px;table-la
 <script>
 'use strict';
 /* =====================================================================
-   BOMBA AO MAR! v4.0 — 3 piratas, 1 barril-bomba, só voz e gestos
+   BOMBA AO MAR! v5.0 — 3 piratas, 1 barril-bomba, só voz e gestos
    Seções: CONFIG · UTIL · STATE · MANUAL_RULES · PUZZLE_GENERATOR ·
-   ROLE_FILTER · GAME_HOST · AUDIO_ENGINE · VOICE_CALL · NET_CALL · ROOM ·
+   ROLE_FILTER · GAME_HOST · AUDIO_ENGINE · VOICE_CALL · NET_CALL · ROOM · DUELO ·
    SVG_AVATARS · SVG_ICONS · FX · BOMBA_2D · LOUSA · MANUAL · SCENE_3D · UI
    Fluxo: UI → sala.act(ação) → GameHost do anfitrião (única autoridade)
    → viewFor(papel), já filtrada → UI daquele papel.
@@ -251,7 +291,7 @@ const ICE_CONFIG={
    Para usar o seu: {host:'peer.seudominio.com',port:443,path:'/',secure:true} */
 const PEER_SERVER={};
 const ROOM_PREFIX='bomba-amar-';
-const VERSION='4.0'; // aparece no menu e na entrada da sala: todos precisam da mesma
+const VERSION='5.0'; // aparece no menu e na entrada da sala: todos precisam da mesma
 
 /* ===================== UTIL ===================== */
 const $=(s,r=document)=>r.querySelector(s);
@@ -304,6 +344,18 @@ const DIFF={
 const qtdMods=d=>DIFF[d].mods.length+(DIFF[d].sorteia||0);
 /* Papagaio: quanto tempo fica (ms) e quanto do fim da partida ele respeita. */
 const LOURO={fica:6000,fim:8000};
+/* Motim: segundos entre uma troca de papéis e outra; nunca troca com 15 s ou menos no relógio. */
+const MOTIM={facil:90,normal:85,dificil:80,capitao:75},MOTIM_FIM=15000,PROXIMO={cego:'surdo',surdo:'mudo',mudo:'cego'};
+/* Maldições do Mar: combináveis, escolhidas no lobby. */
+const PRAGA={storm:{nome:'Tempestade',desc:'A cabine balança e trovões abafam o som por 1 segundo.'},sudden:{nome:'Morte Súbita',desc:'O primeiro erro explode o barril.'},short:{nome:'Pavio Curto',desc:'Um terço a menos de tempo, com o pavio acelerado.'}};
+const semPraga=()=>({storm:false,sudden:false,short:false});
+/* Pavio Curto tira 33%, mas deixa pelo menos 32 s por módulo. */
+const tempoDe=(d,p)=>p&&p.short?Math.max(Math.round(DIFF[d].tempo*.067)*10,qtdMods(d)*32):DIFF[d].tempo;
+/* Sabotagens do Duelo e quanto duram (ms). */
+const SABOT={parrot:{nome:'Papagaio Invasor'},ink:{nome:'Tinta de Lula',ms:5500},wind:{nome:'Ventania no Manual',ms:4000}},SABOT_FIM=8000,SABOT_PAUSA=4000;
+const ABERTURA=4200;                                       // animação dos navios antes do Duelo (ms)
+const NAVIO={a:{nome:'Navio A',time:'Ouro',cor:'#FFBE1A',ic:'anchor'},b:{nome:'Navio B',time:'Rubro',cor:'#E63946',ic:'skull'}};
+const MAX_SPEC=4;
 const MOD={wires:{nome:'Fios',full:'Fios do Barril',tato:'Cordas'},compass:{nome:'Bússola',full:'Bússola de Latão',tato:'Disco'},cannon:{nome:'Canhão',full:'Pressão do Canhão',tato:'Válvula'},kraken:{nome:'Kráken',full:'Teclas do Kráken',tato:'Teclas'},safe:{nome:'Cofre',full:'Cofre do Capitão',tato:'Cofre'},order:{nome:'Ordem',full:'Bússola de Ordem',tato:'Setas'}};
 /* Dois módulos iguais na mesma bomba: o segundo ganha um número. */
 const nomeMod=(mods,i,k='nome')=>MOD[mods[i].type][k]+(mods.slice(0,i).some(m=>m.type===mods[i].type)?' 2':'');
@@ -394,6 +446,10 @@ function filterModuleForRole(m,role){
 function filterFxForRole(fx,role){
   const T=fx.type;
   if(T==='knock')return {type:T,from:fx.from};
+  if(T==='thunder')return {type:T};
+  if(T==='motim')return {type:T,n:fx.n};
+  if(T==='sab')return {type:T,act:fx.act,kind:fx.kind};       // nome da sabotagem, nada sobre módulos
+  if(T==='sent')return {type:T,kind:fx.kind};
   if(T==='bird')return {type:T,act:fx.act,by:fx.by,...(role==='cego'&&fx.act==='land'?{fake:fx.fake}:{})}; // só o Cego ouve o bipe de mentira
   if(T==='board')return role==='surdo'?fx:null;             // a lousa nunca vai para o Cego
   if(T==='act')return role==='surdo'?fx:null;               // mãos do Cego e páginas do Mudo, vistas na mesa
@@ -418,11 +474,11 @@ function cleanBoardOp(o){
 
 /* ===================== GAME_HOST (autoridade; não conhece rede nem interface) ===================== */
 class GameHost{
-  constructor({seed,diff,onChange,onFx,training=false,parrot=true}){
-    Object.assign(this,{seed,diff,onChange,onFx,training,parrot});this.bird=null;this.birds=0;this.br=rng(seed^0x5bd1e995);
-    this.cfg=DIFF[diff];this.mods=generateBomb(seed,diff);this.total=(training?599:this.cfg.tempo)*1000;this.max=training?99:this.cfg.erros;
+  constructor({seed,diff,onChange,onFx,training=false,parrot=true,curses=semPraga(),motim=false,duel=false,onClean=()=>{},onTurn=()=>{}}){
+    Object.assign(this,{seed,diff,onChange,onFx,training,parrot,curses,motim,duel,onClean,onTurn});this.sab=null;this.fila=[];this.sabFree=0;this.sabs=0;this.got=0;this.turns=0;this.count=0;this.bird=null;this.birds=0;this.br=rng(seed^0x5bd1e995);
+    this.cfg=DIFF[diff];this.mods=generateBomb(seed,diff);this.total=(training?599:tempoDe(diff,curses))*1000;this.max=training?99:curses.sudden?0:this.cfg.erros;
     this.rem=this.total;this.frozen=true;this.endAt=0;this.status='play';this.strikes=0;this.cause='';this.low=false;
-    this.hand=0;this.board=[];this.last={};this.missing=[];this.stats={knock:0,giz:0,ouvir:0,louro:0};this.nextBird();
+    this.hand=0;this.board=[];this.last={};this.missing=[];this.stats={knock:0,giz:0,ouvir:0,louro:0};this.nextBird();this.thunderAt=(8+this.br()*8)*1000;this.turnAt=motim?MOTIM[diff]*1000:Infinity;
   }
   start(){this.freeze(false);this.onChange()}
   remaining(){return this.frozen?this.rem:Math.max(0,this.endAt-now())}
@@ -431,11 +487,12 @@ class GameHost{
   over(){return this.status==='won'||this.status==='lost'}
   /* Fotografia enxuta do jogo para um papel. Mudo: sem módulos, sem relógio, sem erros. Cego: sem relógio. */
   viewFor(role){
-    const v={me:role,status:this.status,frozen:this.frozen,missing:this.missing.slice(),training:this.training,vira:!!this.cfg.vira};  // vira: qual edição do manual, não diz nada da bomba
+    const v={me:role,status:this.status,frozen:this.frozen,missing:this.missing.slice(),training:this.training,vira:!!this.cfg.vira,storm:this.curses.storm,short:this.curses.short,sudden:this.curses.sudden,motim:this.motim,duel:this.duel};  // vira: qual edição do manual, não diz nada da bomba
     if(this.bird)v.bird=role==='surdo'?{id:this.bird.id,at:this.bird.at}:role==='mudo'?{id:this.bird.id,how:this.bird.how,q:this.bird.q,page:this.bird.page}:{id:this.bird.id};
     if(role!=='mudo')v.modules=this.mods.map(m=>filterModuleForRole(m,role));
     if(role==='cego')v.pace=(1+.2*Math.min(this.strikes,5))*(this.low?2:1);                    // ritmo do tique-taque
     if(role==='surdo')Object.assign(v,{rem:this.remaining(),strikes:this.strikes,max:this.max,hand:this.hand});
+    if(this.sab)v.sab={id:this.sab.id,kind:this.sab.kind,...(role==='mudo'&&this.sab.kind==='wind'?{page:this.sab.page}:{})};
     if(this.over())v.end={cause:this.cause,rem:this.rem,strikes:this.strikes,stats:{...this.stats},seed:this.seed,gab:this.mods.map(m=>({...m}))};
     return v;
   }
@@ -446,8 +503,27 @@ class GameHost{
     if(!this.low&&r<=30000){this.low=true;this.onChange()}
     const t=this.elapsed();
     if(this.bird){if(t>=this.bird.until)this.birdGo('')}
-    else if(this.parrot&&t>=this.birdAt&&r>LOURO.fim+LOURO.fica)this.birdLand();
+    else if(this.parrot&&!this.sab&&t>=this.birdAt&&r>LOURO.fim+LOURO.fica)this.birdLand();
+    this.sabTick(t,r);
+    if(this.curses.storm&&t>=this.thunderAt){this.thunderAt=t+(20+this.br()*15)*1000;this.fx('thunder')}
+    if(t>=this.turnAt-3000&&!this.over())this.turnTick(t,r);
   }
+  /* ----- Motim: aviso 3, 2, 1 e troca; perto do fim ninguém mais troca ----- */
+  turnTick(t,r){
+    if(!this.count&&r-(this.turnAt-t)<=MOTIM_FIM){this.turnAt=Infinity;return}
+    if(t>=this.turnAt){this.count=0;this.turns++;this.turnAt=t+MOTIM[this.diff]*1000;this.dropHold();this.onTurn();return}
+    const n=Math.ceil((this.turnAt-t)/1000);if(n!==this.count){this.count=n;this.fx('motim',{n})}
+  }
+  /* ----- sabotagem recebida: uma por vez, com fila curta e folga entre elas ----- */
+  sabotage(kind){if(this.over()||!SABOT[kind]||this.remaining()<=SABOT_FIM||this.fila.length>1)return false;this.fila.push(kind);return true}
+  sabTick(t,r){
+    if(this.sab){if(this.sab.kind==='parrot'?!this.bird:t>=this.sab.until)this.sabEnd();return}
+    if(!this.fila.length||t<this.sabFree||this.bird)return;if(r<=SABOT_FIM){this.fila=[];return}
+    const kind=this.fila.shift(),P=Object.keys(MANUAL);this.got++;
+    this.sab={id:++this.sabs,kind,until:t+(SABOT[kind].ms||LOURO.fica),page:P[Math.floor(this.br()*P.length)]};
+    this.fx('sab',{act:'hit',kind});if(kind==='parrot')this.birdLand();else this.onChange();
+  }
+  sabEnd(){if(!this.sab)return;const kind=this.sab.kind;this.sab=null;this.sabFree=this.elapsed()+SABOT_PAUSA;this.nextBird();this.fx('sab',{act:'end',kind});this.onChange()}
   /* ----- papagaio: só o anfitrião decide quando vem, onde pousa e quando vai ----- */
   nextBird(){const [a,b]=this.cfg.louro;this.birdAt=this.elapsed()+(a+this.br()*(b-a))*1000}
   birdLand(){
@@ -459,18 +535,19 @@ class GameHost{
   setParrot(v){this.parrot=v;if(!v)this.birdGo('');else this.nextBird();this.onChange()}
   dropHold(){this.mods.forEach(m=>{if(m.type==='cannon')m.holdAt=null})}
   setMissing(list){this.missing=list;if(list.length&&this.status==='play'){this.dropHold();this.status='paused';this.freeze(true)}this.onChange()}
-  finish(status,cause){this.bird=null;this.freeze(true);if(cause==='tempo')this.rem=0;this.status=status;this.cause=cause;this.dropHold();this.onChange()}
-  strike(i){this.strikes++;this.fx('strike',{mod:i});if(this.strikes>this.max)return this.finish('lost','erros');this.onChange()}
-  solve(i){this.mods[i].solved=true;this.fx('solved',{mod:i});if(this.mods.every(m=>m.solved))return this.finish('won','');this.onChange()}
+  finish(status,cause){if(this.over())return;this.bird=null;this.sab=null;this.fila=[];this.count=0;this.freeze(true);if(cause==='tempo')this.rem=0;this.status=status;this.cause=cause;this.dropHold();this.onChange()}
+  strike(i){this.strikes++;this.mods[i].errou=true;this.fx('strike',{mod:i});if(this.strikes>this.max)return this.finish('lost','erros');this.onChange()}
+  solve(i){this.mods[i].solved=true;this.fx('solved',{mod:i});if(this.mods.every(m=>m.solved))return this.finish('won','');if(!this.mods[i].errou)this.onClean();this.onChange()}
   pace(k,ms){const t=now();if(t-(this.last[k]??-1e9)<ms)return false;this.last[k]=t;return true}
   /* Toda jogada entra por aqui. O papel vem da sala, nunca do que o jogador declarou. */
   dispatch(role,a){
     if(!ROLES.includes(role)||!a||this.over())return;
-    if(a.type==='pause'){if(this.status==='play'){this.dropHold();this.status='paused';this.freeze(true);this.onChange()}return}
+    if(a.type==='pause'){if(!this.duel&&this.status==='play'){this.dropHold();this.status='paused';this.freeze(true);this.onChange()}return}
     if(a.type==='resume'){if(this.status==='paused'&&!this.missing.length){this.status='play';this.freeze(false);this.onChange()}return}
     if(this.status!=='play'||this.frozen)return;
     if(this.remaining()<=0)return this.tick();
     if(a.type==='knock'){if(this.pace('k'+role,300)){this.stats.knock++;this.fx('knock',{from:role});this.birdGo(role)}return}
+    if(a.type==='limpa'){if(role==='surdo'&&this.sab&&this.sab.kind==='ink')this.sabEnd();return}
     if(a.type==='shoo'){if(role!=='cego')this.birdGo(role);return}   // Surdo e Mudo também podem tocar no papagaio
     if(role==='mudo'){
       if(a.type==='page'&&this.pace('page',250))return this.fx('act',{kind:'page'});
@@ -536,6 +613,7 @@ const Snd={
       const k=c.createDynamicsCompressor();this.out.connect(k);k.connect(c.destination);
       const b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.nb=b;
       c.onstatechange=()=>dispatchEvent(new Event('bam-audio'));
+      this.fxDuck=c.createGain();this.out.disconnect();this.out.connect(this.fxDuck);this.fxDuck.connect(k);this.voz=c.createGain();this.voz.connect(c.destination); // toda voz recebida sai por aqui
     }
     if(this.ctx.state!=='running')this.ctx.resume().catch(()=>{});
     return this.ctx;
@@ -574,6 +652,17 @@ const Snd={
     if(n==='penas'){this.play('asas');this.tone(1300,.02,.18,{type:'sawtooth',vol:.2,to:480,lp:3000})}
     if(n==='boom'){this.noise(0,1.4,900,1,'lowpass',60);this.tone(120,0,.9,{vol:.9,to:28});this.tone(300,.9,.7,{type:'triangle',vol:.3,to:900})}
   },
+  /* Trovão: abafa som e voz por ~1 s. A volta já fica agendada no próprio áudio, então nunca trava em mudo. */
+  thunder(){
+    if(!this.ctx)return;const t=this.ctx.currentTime;
+    for(const g of [this.fxDuck.gain,this.voz.gain]){g.cancelScheduledValues(t);g.setValueAtTime(1,t);g.linearRampToValueAtTime(.35,t+.09);g.setValueAtTime(.35,t+.75);g.linearRampToValueAtTime(1,t+1.1)}
+    if(this.deaf)return;const c=this.ctx,s=c.createBufferSource(),q=c.createBiquadFilter(),g=c.createGain();s.buffer=this.nb;s.loop=true;q.type='lowpass';q.frequency.setValueAtTime(900,t);q.frequency.exponentialRampToValueAtTime(70,t+1.7);
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(this.vol*.9,t+.05);g.gain.setValueAtTime(this.vol*.5,t+.3);g.gain.linearRampToValueAtTime(this.vol*.75,t+.42);g.gain.exponentialRampToValueAtTime(.001,t+1.8);s.connect(q);q.connect(g);g.connect(c.destination);s.start(t);s.stop(t+1.9);
+  },
+  siren(n){if(this.deaf)return;this.tone(520,0,.2,{type:'square',vol:.12,to:880,lp:2400});this.tone(880,.2,.2,{type:'square',vol:.12,to:520,lp:2400});if(n===1)this.tone(1175,.45,.3,{type:'square',vol:.14,lp:2600})},
+  splat(){this.noise(0,.16,900,.6,'lowpass',160);this.tone(260,.02,.2,{type:'sine',vol:.35,to:70});this.noise(.18,.1,500,.3,'lowpass',200)},
+  vento(){this.noise(0,1,500,.35,'bandpass',1500);this.noise(.8,1.1,1500,.3,'bandpass',400)},
+  canhao(d=0){this.tone(110,d,.4,{type:'triangle',vol:.8,to:35});this.noise(d,.45,700,.7,'lowpass',80)},
   fanfare(){[[392,0],[523,.16],[659,.32],[784,.48],[659,.72],[784,.86],[1047,1.05]].forEach(([f,t],i,a)=>{const d=i===a.length-1?.8:.18;this.tone(f,t,d,{type:'sawtooth',vol:.16,lp:2600});this.tone(f/2,t,d,{type:'triangle',vol:.22})})},
   /* Partitura da pista de cada módulo */
   score(m){
@@ -604,27 +693,36 @@ const Mic={
 class VoiceCall{
   constructor(onChange){this.onChange=onChange;this.local=null;this.mic=null;this.state='off';this.role=null;this.links=new Map();this.muted=false;this.ptt=Pref.get('ptt','0')==='1';this.talking=false;this.buf=new Float32Array(512)}
   /* Chamar dentro de um toque. Devolve 'mic', 'silent' (Mudo) ou 'denied'/'insecure' (entra só ouvindo). */
-  async open(role){
+  /* all = Motim ligado: os três abrem o microfone no toque em Pronto, e o Mudo da vez fica com o envio travado. */
+  async open(role,all=false){
     this.close();const ctx=Snd.init();if(!ctx)return this.set('insecure');
-    this.role=role;const token=this.token={};
+    this.role=role;this.all=all;const token=this.token={};
     /* Trilha silenciosa: mantém a negociação de áudio viva sem transmitir voz. */
     const silent=()=>{const dst=ctx.createMediaStreamDestination(),g=ctx.createGain(),o=ctx.createOscillator();g.gain.value=0;o.connect(g);g.connect(dst);o.start();this.sil={o,g,dst};this.local=dst.stream};
-    if(role==='mudo'){silent();return this.set('silent')}   // getUserMedia nem chega a ser chamado para o Mudo
+    if(role==='mudo'&&!all){silent();return this.set('silent')}   // getUserMedia nem chega a ser chamado para o Mudo
     if(!Mic.secure()){silent();return this.set('insecure')}
     try{
       const s=await Mic.open();
       if(this.token!==token){s.getTracks().forEach(t=>t.stop());return 'off'} // trocou de papel ou saiu enquanto o navegador perguntava
-      this.mic=s;this.local=s;this.src=ctx.createMediaStreamSource(s);this.an=ctx.createAnalyser();this.an.fftSize=512;this.src.connect(this.an);
+      if(all){this.saida=ctx.createGain();this.saida.gain.value=0;this.envio=ctx.createMediaStreamDestination()}
+      this.mic=s;this.local=all?this.envio.stream:s;this.src=ctx.createMediaStreamSource(s);this.an=ctx.createAnalyser();this.an.fftSize=512;this.src.connect(this.an);if(all){this.src.connect(this.saida);this.saida.connect(this.envio)}
       s.getAudioTracks()[0].onended=()=>{if(this.mic===s){this.mic=null;this.set('denied')}};
       this.gate();return this.set('mic');
     }catch(e){if(this.token!==token)return 'off';silent();return this.set('denied')}
   }
   set(s){this.state=s;this.onChange();return s}
-  gate(){if(this.mic)this.mic.getAudioTracks().forEach(t=>{t.enabled=!this.muted&&(!this.ptt||this.talking)})}
+  /* Porteiro do envio: trilha do microfone, ganho de saída e trilha enviada fecham juntos. */
+  gate(){
+    const on=this.role!=='mudo'&&!this.muted&&(!this.ptt||this.talking);
+    if(this.mic)this.mic.getAudioTracks().forEach(t=>{t.enabled=on});
+    if(this.saida){this.saida.gain.value=on?1:0;this.envio.stream.getAudioTracks().forEach(t=>{t.enabled=on})}
+  }
+  /* Motim: muda quem fala e o que se ouve sem mexer nas ligações WebRTC. */
+  turn(role){this.role=role;this.talking=false;this.gate();this.links.forEach(L=>this.routeLink(L));this.onChange()}
   setMuted(v){this.muted=v;this.gate();this.onChange()}
   setPtt(v){this.ptt=v;this.talking=false;Pref.set('ptt',v?'1':'0');this.gate();this.onChange()}
   talk(v){this.talking=v;this.gate()}
-  live(){return !!this.mic&&!this.muted&&(!this.ptt||this.talking)}
+  live(){return !!this.mic&&this.role!=='mudo'&&!this.muted&&(!this.ptt||this.talking)}
   /* ----- ligações ----- */
   bind(id,call){
     this.drop(id);const L={call,role:null,at:now()};this.links.set(id,L);
@@ -636,7 +734,7 @@ class VoiceCall{
     L.el=new Audio();L.el.muted=true;L.el.srcObject=stream;L.el.play().catch(()=>{}); // o Chrome só entrega áudio remoto ao grafo com um elemento ligado
     L.src=c.createMediaStreamSource(stream);L.an=c.createAnalyser();L.an.fftSize=512;L.src.connect(L.an);
     L.lp1=c.createBiquadFilter();L.lp2=c.createBiquadFilter();for(const f of [L.lp1,L.lp2]){f.type='lowpass';f.frequency.value=200;f.Q.value=.7}
-    L.lp1.connect(L.lp2);L.gain=c.createGain();L.gain.gain.value=0;L.gain.connect(c.destination);L.path='';
+    L.lp1.connect(L.lp2);L.gain=c.createGain();L.gain.gain.value=0;L.gain.connect(Snd.voz);L.path='';
     this.routeLink(L);this.onChange();
   }
   /* Matriz de escuta: quem fala × quem ouve. Papel desconhecido = silêncio. */
@@ -657,7 +755,7 @@ class VoiceCall{
   levels(){const o={cego:0,surdo:0,mudo:0};if(this.role&&this.live())o[this.role]=this.rms(this.an);for(const L of this.links.values())if(L.role&&L.role!=='mudo')o[L.role]=this.rms(L.an);return o}
   close(){
     this.token=null;[...this.links.keys()].forEach(id=>this.drop(id));
-    if(this.mic)this.mic.getTracks().forEach(t=>{t.onended=null;t.stop()});if(this.src)this.src.disconnect();
+    if(this.mic)this.mic.getTracks().forEach(t=>{t.onended=null;t.stop()});if(this.src)this.src.disconnect();if(this.saida){this.saida.disconnect();this.envio.stream.getTracks().forEach(t=>t.stop());this.saida=this.envio=null}
     if(this.sil){this.sil.o.stop();this.sil.o.disconnect();this.sil.g.disconnect();this.sil.dst.stream.getTracks().forEach(t=>t.stop())}
     this.mic=this.local=this.src=this.an=this.sil=null;this.role=null;this.muted=false;this.talking=false;this.state='off';
   }
@@ -681,21 +779,22 @@ class NetCall{
     });
   }
   async host(){for(let i=0;i<5;i++){const code=NetCall.code();try{await this.peer(ROOM_PREFIX+code);this.isHost=true;return code}catch(e){if(e.type!=='unavailable-id')throw e}}throw new Error('sem código livre')}
+  async hostAs(id){await this.peer(id);this.isHost=true}
   async join(code){this.hostId=ROOM_PREFIX+code;if(!this.p)await this.peer('bam-'+uid());return this.dial()}
   dial(){return new Promise((ok,no)=>{const c=this.p.connect(this.hostId,{reliable:true,serialization:'json'});const t=setTimeout(()=>{c.close();no(new Error('tempo'))},12000);c.on('open',()=>{clearTimeout(t);ok()});this.wire(c)})}
   wire(c){
     const open=()=>{const old=this.conns.get(c.peer);if(old&&old.c!==c)old.c.close();this.conns.set(c.peer,{c,seen:now()});this.on.open(c.peer)};
     if(c.open)open();else c.on('open',open);
-    c.on('data',m=>{const k=this.conns.get(c.peer);if(!k||k.c!==c||!m)return;k.seen=now();if(m.t==='ping')return this.send(c.peer,{t:'pong'});if(m.t!=='pong')this.on.data(c.peer,m)});
+    c.on('data',m=>{const k=this.conns.get(c.peer);if(!k||k.c!==c||!m)return;k.seen=now();if(m.t==='ping')return this.send(c.peer,{t:'pong'});if(m.t==='pong'){k.rtt=now()-(k.pt||now());return}this.on.data(c.peer,m)});
     const fim=()=>{const k=this.conns.get(c.peer);if(k&&k.c===c){this.conns.delete(c.peer);this.voice.drop(c.peer);this.on.close(c.peer)}};
     c.on('close',fim);c.on('error',fim);
   }
   send(id,m){const k=this.conns.get(id);if(k&&k.c.open)try{k.c.send(m)}catch(e){/* canal caindo: o pulso detecta */}}
   kick(id){const k=this.conns.get(id);if(k)setTimeout(()=>k.c.close(),400)}
   /* Lista de quem está com áudio pronto: [{id,role}]. Mantém uma ligação por par; o menor id liga. */
-  setRoster(list,muffle){
+  setRoster(list,muffle,troca=false){
     this.roster=list;this.muffle=muffle;const me=list.find(x=>x.id===this.id);
-    for(const [id,L] of [...this.voice.links]){const r=list.find(x=>x.id===id);if(!r||!me||L.role&&L.role!==r.role)this.voice.drop(id)}
+    for(const [id,L] of [...this.voice.links]){const r=list.find(x=>x.id===id);if(!r||!me||!troca&&L.role&&L.role!==r.role)this.voice.drop(id)}
     this.reroute();this.dialVoice();
   }
   reroute(){this.voice.route(Object.fromEntries(this.roster.map(x=>[x.id,x.role])),this.muffle)}
@@ -704,7 +803,7 @@ class NetCall{
     for(const r of this.roster)if(r.id!==this.id&&this.id<r.id&&!this.voice.links.has(r.id)){const c=this.p.call(r.id,this.voice.local);if(c){this.voice.bind(r.id,c);this.reroute()}}
   }
   pulse(){
-    for(const [id,k] of [...this.conns]){if(now()-k.seen>13000){k.c.close();if(this.conns.get(id)===k){this.conns.delete(id);this.voice.drop(id);this.on.close(id)}}else this.send(id,{t:'ping'})}
+    for(const [id,k] of [...this.conns]){if(now()-k.seen>13000){k.c.close();if(this.conns.get(id)===k){this.conns.delete(id);this.voice.drop(id);this.on.close(id)}}else{k.pt=now();this.send(id,{t:'ping'})}}
     for(const [id,L] of [...this.voice.links]){const pc=L.call.peerConnection,st=pc?pc.iceConnectionState:'';
       if(L.src&&!['failed','closed'].includes(st)){this.fails[id]=0;continue}
       if(['failed','closed'].includes(st)||now()-L.at>11000){this.voice.drop(id);this.fails[id]=(this.fails[id]||0)+1;if(this.fails[id]===2)this.on.lost('voz')}}
@@ -713,98 +812,249 @@ class NetCall{
   close(){this.dead=true;clearInterval(this.beat);this.voice.close();this.conns.forEach(k=>k.c.close());this.conns.clear();if(this.p)this.p.destroy();this.p=null;this.roster=[]}
 }
 
-/* ===================== ROOM (lobby + partida; o anfitrião decide tudo) ===================== */
+/* ===================== ROOM (um navio: lobby + partida; o anfitrião decide tudo) =====================
+   No co-op há um navio só. No Duelo cada navio é uma sala inteira, com o próprio anfitrião e a própria
+   chamada de voz de 3 pessoas. Os dois anfitriões trocam apenas JSON leve por uma única ligação (elo). */
+const emLotes=ops=>{const r=[[]];let n=0;for(const o of ops){const k=JSON.stringify(o).length;if(n+k>9000){r.push([]);n=0}r[r.length-1].push(o);n+=k}return r}; // o PeerJS recusa mensagens acima de ~16 KB
 class Room{
-  constructor(on){this.on=on;this.lobby=null;this.g=null;this.token=uid();
+  constructor(on){this.on=on;this.lobby=null;this.g=null;this.token=uid();this.ship='';this.focus='a';this.zeraDuelo();this.rv={on:false,crew:[0,0,0],n:0,st:null};this.feed={v:false,ev:[],ops:[]};this.caixa=[];
     try{const k=sessionStorage.getItem('bam_tk')||uid();sessionStorage.setItem('bam_tk',k);this.token=k}catch(e){/* sem armazenamento: vale só para esta página */}
     this.net=new NetCall({open:id=>this.opened(id),data:(id,m)=>this.data(id,m),close:id=>this.closed(id),voice:()=>on.voice(),lost:w=>on.notice(w)})}
   get voice(){return this.net.voice}
   get me(){return this.lobby&&this.lobby.players.find(p=>p.id===this.net.id)||null}
   get role(){return this.me?this.me.role:null}
-  async create(diff){this.isHost=true;const code=await this.net.host();this.lobby={code,diff,muffle:'abafado',parrot:true,ver:VERSION,started:false,players:[this.fresh(this.net.id,this.token)]};
-    this.loop=setInterval(()=>this.g&&this.g.tick(),100);this.share()}
-  fresh(id,token){return {id,token,role:null,aud:'off',ready:false,muted:false,on:true}}
+  get spec(){return !!(this.me&&this.me.spec)}
+  zeraDuelo(){clearTimeout(this.introT);clearTimeout(this.setT);this.res=null;this.st=null;this.sent=0;this.fins={};this.setT=0}
+  base(code,diff,ship){return {code,diff,muffle:'abafado',parrot:true,motim:false,curses:semPraga(),duel:!!ship,ship,rival:null,ver:VERSION,started:false,intro:false,players:[this.fresh(this.net.id,this.token)]}}
+  ligaLoop(){let n=0;this.loop=setInterval(()=>{if(this.g)this.g.tick();if(++n%4===0)this.specTick()},100)}
+  async create(diff,duel=false){this.isHost=true;this.ship=duel?'a':'';const code=await this.net.host();this.lobby=this.base(code,diff,this.ship);this.ligaLoop();this.share()}
+  /* Primeiro a escolher o Navio B: abre a sala do navio e o elo com o Navio A. */
+  async lead(code,vaga,chave){
+    this.isHost=true;this.ship='b';this.chave=chave;await this.net.hostAs(ROOM_PREFIX+vaga);this.lobby=this.base(code,'facil','b');this.lobby.vaga=vaga;this.net.hostId=ROOM_PREFIX+code;this.ligaLoop();
+    await new Promise((ok,no)=>{this.gotCfg=ok;setTimeout(()=>no(new Error('tempo')),12000);this.net.dial().catch(no)});this.share();
+  }
+  fresh(id,token){return {id,token,role:null,aud:'off',ready:false,muted:false,on:true,spec:false,doca:false}}
   async enter(code){this.code=code;await this.net.join(code);await new Promise((ok,no)=>{this.gotLobby=ok;setTimeout(()=>no(new Error('tempo')),9000)})}
-  /* ----- lado do convidado ----- */
-  opened(id){if(!this.isHost){this.retry=0;this.net.send(id,{t:'hi',ver:VERSION,token:this.token,aud:this.voice.state,muted:this.voice.muted})}}
+  /* ----- conexões ----- */
+  opened(id){
+    if(!this.isHost){this.retry=0;return this.net.send(id,{t:'hi',ver:VERSION,token:this.token,aud:this.voice.state,muted:this.voice.muted})}
+    if(this.ship==='b'&&id===this.net.hostId){this.link=id;this.dito='';this.net.send(id,{t:'link',ver:VERSION,k:this.chave})}
+  }
   closed(id){
-    if(this.isHost)return this.left(id);
+    if(this.isHost){if(id===this.link)return this.eloCaiu();return this.left(id)}
     if(this.over||id!==this.net.hostId)return;this.on.notice('caiu');this.redial();
   }
   redial(){clearTimeout(this.rt);if(this.over)return;if((this.retry=(this.retry||0)+1)>12)return this.on.notice('host');this.rt=setTimeout(()=>{if(!this.over)this.net.dial().catch(()=>this.redial())},1800)}
   data(id,m){
-    if(this.isHost)return this.fromGuest(id,m);
+    if(this.isHost)return id===this.link?this.fromLink(m):this.fromGuest(id,m);
     if(id!==this.net.hostId)return;
     if(m.t==='lobby'&&m.lobby.ver!==VERSION){this.over=true;return this.on.notice('versao')}
     if(m.t==='lobby'){this.setLobby(m.lobby);if(this.gotLobby){this.gotLobby();this.gotLobby=null}}
     if(m.t==='view'&&m.v.me===this.role)this.on.view(m.v);
-    if(m.t==='fx')this.on.fx(m.f);
-    if(m.t==='full'){this.over=true;this.on.notice('cheia')}
+    if(m.t==='fx'&&!this.spec)this.on.fx(m.f);
+    if(m.t==='duel')this.on.duel(m.d);
+    if(this.spec&&(m.ship||'a')===this.focus){if(m.t==='sv'){if(m.v)this.on.view(m.v);m.ev.forEach(f=>this.on.fx(f))}if(m.t==='sb')this.on.fx({type:'board',op:{k:'lote',zera:m.zera,ops:m.ops}})}
+    if(m.t==='navio')this.on.notice('navio',m);
+    if(m.t==='full'){this.over=true;this.on.notice(m.w||'cheia')}
     if(m.t==='bye'){this.over=true;this.on.notice('host')}
   }
   /* ----- lado do anfitrião ----- */
   toHost(m){if(this.isHost)this.fromGuest(this.net.id,m);else this.net.send(this.net.hostId,m)}
+  specs(){return this.lobby.players.filter(p=>p.spec&&p.on)}
+  completa(){return ROLES.every(r=>this.lobby.players.some(p=>p.role===r&&p.on))}
   fromGuest(id,m){
-    const L=this.lobby;let p=L.players.find(x=>x.id===id);
+    const L=this.lobby,dono=id===this.net.id;let p=L.players.find(x=>x.id===id);
+    if(m.t==='link')return this.eloChegou(id,m);
     if(m.t==='hi'){
       p=L.players.find(x=>x.token===m.token);
       if(p&&p.id!==id&&this.net.conns.has(p.id))p=null;       // aba duplicada: é outra pessoa
-      if(p){if(p.id!==id){this.net.kick(p.id);p.id=id}p.on=true;p.aud=['mic','silent','denied','insecure'].includes(m.aud)?m.aud:'off';p.muted=!!m.muted;if(p.aud==='off')p.ready=false}
-      else{const fora=L.players.findIndex(x=>!x.on);if(L.players.length>=3&&fora>=0)L.players.splice(fora,1);
-        if(L.players.length>=3){this.net.send(id,{t:'full'});return this.net.kick(id)}L.players.push(p=this.fresh(id,String(m.token).slice(0,20)))}
+      if(p){if(p.id!==id){this.net.kick(p.id);p.id=id}p.on=true;p.aud=['mic','silent','denied','insecure'].includes(m.aud)?m.aud:'off';p.muted=!!m.muted;if(p.aud==='off')p.ready=false;p.novo=true}
+      else{
+        const cheia=w=>{this.net.send(id,{t:'full',w});return this.net.kick(id)},lota=L.duel?(L.ship==='a'?6+MAX_SPEC:4):3+MAX_SPEC;
+        const vai=!L.duel&&this.completa();if(vai&&this.specs().length>=MAX_SPEC)return cheia('plateia');
+        const fora=L.players.findIndex(x=>!x.on);if(L.players.length>=lota&&fora>=0)L.players.splice(fora,1);if(L.players.length>=lota)return cheia(L.duel&&L.ship==='b'?'cheia':'plateia');
+        L.players.push(p=this.fresh(id,String(m.token).slice(0,20)));if(vai)p.spec=p.novo=true;p.doca=L.duel&&L.ship==='a'}
       p.old=m.ver!==VERSION;                                 // página antiga guardada no celular
       return this.sync();
     }
     if(!p)return;
-    if(m.t==='role'&&ROLES.includes(m.role)&&(!L.started||!p.role)&&!L.players.some(x=>x.role===m.role&&x!==p&&x.on)){L.players=L.players.filter(x=>x===p||x.role!==m.role);p.role=m.role;p.aud='off';p.ready=false;p.muted=false;return this.sync()}
-    if(m.t==='aud'&&p.role){p.aud=['mic','silent','denied','insecure'].includes(m.s)?m.s:'off';if(p.role==='mudo'&&p.aud==='mic')p.aud='off';p.ready=p.aud!=='off';p.muted=!!m.muted;return this.sync()}
+    if(m.t==='spec'&&!dono&&L.ship!=='b'&&(!L.started||!p.role)){if(!p.spec&&this.specs().length>=MAX_SPEC)return this.net.send(id,{t:'navio',plateia:true});Object.assign(p,{spec:true,novo:true,doca:false,role:null,aud:'off',ready:false,foco:'a'});return this.sync()}
+    if(m.t==='foco'&&p.spec&&L.duel){p.foco=m.v==='b'?'b':'a';p.novo=true;this.pedeVista();return}
+    if(m.t==='docas'&&L.ship==='a'&&!dono&&!L.started){Object.assign(p,{doca:true,role:null,aud:'off',ready:false,spec:false});return this.sync()}
+    if(m.t==='nave'&&L.ship==='a'&&!dono&&(!L.started||!p.role)){
+      if(m.v==='a'){Object.assign(p,{doca:false,spec:false});return this.sync()}
+      if(m.v==='b')return this.vagaB(id);
+      return;
+    }
+    if(p.spec&&m.t!=='role')return;                          // espectador: somente leitura
+    if(m.t==='role'&&ROLES.includes(m.role)&&(!L.started||!p.role)&&!L.players.some(x=>x.role===m.role&&x!==p&&x.on)){L.players=L.players.filter(x=>x===p||x.role!==m.role);Object.assign(p,{role:m.role,aud:'off',ready:false,muted:false,spec:false,doca:false});return this.sync()}
+    if(m.t==='aud'&&p.role){p.aud=['mic','silent','denied','insecure'].includes(m.s)?m.s:'off';if(p.role==='mudo'&&p.aud==='mic'&&!L.motim)p.aud='off';p.ready=p.aud!=='off';p.muted=!!m.muted;return this.sync()}
     if(m.t==='unready'){p.ready=false;p.aud='off';return this.sync()}
-    if(m.t==='muffle'&&(id===this.net.id||p.role==='surdo')&&['abafado','silencio'].includes(m.v)){L.muffle=m.v;return this.share()}
-    if(m.t==='diff'&&id===this.net.id&&tem(DIFF,m.v)&&!L.started){L.diff=m.v;return this.share()}
-    if(m.t==='parrot'&&id===this.net.id&&!L.started){L.parrot=!!m.v;return this.share()}
-    if(m.t==='begin'&&id===this.net.id&&this.canBegin())return this.begin();
-    if(m.t==='lobby'){if(this.g&&this.g.over()||id===this.net.id)this.endMatch();return}
+    if(m.t==='muffle'&&(dono||p.role==='surdo')&&['abafado','silencio'].includes(m.v)){L.muffle=m.v;return this.share()}
+    if(dono&&!L.started&&L.ship!=='b'){                      // no Duelo as regras são do Navio A e valem para os dois
+      if(m.t==='diff'&&tem(DIFF,m.v)){L.diff=m.v;return this.share()}
+      if(m.t==='parrot'){L.parrot=!!m.v;return this.share()}
+      if(m.t==='curse'&&tem(PRAGA,m.k)){L.curses={...L.curses,[m.k]:!!m.v};return this.share()}
+      if(m.t==='motim'){this.setMotimHost(!!m.v);return this.share()}
+      if(m.t==='begin'&&this.canBegin())return this.begin();
+    }
+    if(m.t==='lobby'){if(this.g&&this.g.over()||dono&&L.ship!=='b')this.voltaLobby();return}
     if(m.t==='act'&&this.g&&p.role&&p.on&&p.ready)this.g.dispatch(p.role,m.a);
   }
-  canBegin(){return ROLES.every(r=>this.lobby.players.some(p=>p.role===r&&p.on&&p.ready&&!p.old))}
-  left(id){const L=this.lobby,p=L&&L.players.find(x=>x.id===id);if(!p)return;p.on=false;p.ready=false;p.aud='off';if(!L.started)L.players=L.players.filter(x=>x!==p);this.sync()}
-  /* Falta alguém? A partida pausa sozinha e só volta com os três a bordo. */
+  /* Ligar ou desligar o Motim muda quem abre microfone: todos tocam em Pronto de novo. */
+  setMotimHost(v){const L=this.lobby;if(L.motim===v)return;L.motim=v;L.players.forEach(p=>{p.ready=false;p.aud='off'})}
+  canBegin(){const L=this.lobby;return ROLES.every(r=>L.players.some(p=>p.role===r&&p.on&&p.ready&&!p.old))&&(!L.duel||this.rv.on&&this.rv.crew.every(x=>x===2))}
+  left(id){const L=this.lobby,p=L&&L.players.find(x=>x.id===id);if(!p)return;p.on=false;p.ready=false;p.aud='off';if(!L.started||!p.role)L.players=L.players.filter(x=>x!==p);this.pedeVista();this.sync()}
+  /* Falta alguém? A partida deste navio pausa sozinha e só volta com os três a bordo. */
   sync(){if(this.g&&!this.g.over())this.g.setMissing(ROLES.filter(r=>!this.lobby.players.some(p=>p.role===r&&p.on&&p.ready)));this.share();
-    const s=this.lobby.players.find(p=>p.role==='surdo'&&p.on&&p.ready);if(this.g&&s&&s.boardFor!==s.id){s.boardFor=s.id;this.fxTo('surdo',{type:'board',op:{k:'clear'}});this.g.board.forEach(op=>this.fxTo('surdo',{type:'board',op}))}}
+    const chave=['surdo','mudo'].map(r=>{const p=this.lobby.players.find(p=>p.role===r&&p.on&&p.ready);return p?p.id:''}).join();if(this.g&&this.lousaDe!==chave){this.lousaDe=chave;this.flush();this.lousa()}
+    if(this.g)this.pushDuel()}
+  /* Quem desenha e quem lê a lousa recebem o desenho inteiro ao chegar, voltar ou trocar de papel. */
+  lousa(){const l=emLotes(this.g.board);['surdo','mudo'].forEach(r=>l.forEach((ops,i)=>this.fxTo(r,{type:'board',op:{k:'lote',zera:!i,ops}})))}
   share(){
-    const pub={...this.lobby,players:this.lobby.players.map(({token,boardFor,...p})=>p)};
-    this.lobby.players.forEach(p=>{if(p.id!==this.net.id)this.net.send(p.id,{t:'lobby',lobby:pub})});this.setLobby(this.lobby);
+    const L=this.lobby;if(L.duel)L.rival={on:this.rv.on,crew:this.rv.crew,n:this.rv.n};
+    const pub={...L,players:L.players.map(({id,role,aud,ready,muted,on,old,spec,doca})=>({id,role,aud,ready,muted,on,old,spec,doca}))};
+    L.players.forEach(p=>{if(p.id!==this.net.id)this.net.send(p.id,{t:'lobby',lobby:pub})});this.setLobby(L);this.contaRival();
   }
   setLobby(L){
-    const antes=this.lobby&&this.role;this.lobby=L;const me=this.me;
-    if(!me||me.role!==this.voice.role&&this.voice.state!=='off')this.voice.close();          // trocou de papel: corta tudo antes de religar
-    this.net.setRoster(L.players.filter(p=>p.on&&p.role&&p.aud!=='off').map(p=>({id:p.id,role:p.role})),L.muffle);
-    this.on.lobby(L,antes!==(me&&me.role));
+    const antes=this.lobby&&this.antes;this.lobby=L;const me=this.me,V=this.voice,novo=me&&(me.spec?'spec':me.role);this.antes=novo;
+    if(V.state!=='off'){
+      if(me&&me.role&&V.all&&L.motim&&L.started){if(V.role!==me.role)V.turn(me.role)}      // Motim: mesma ligação, papel novo
+      else if(!me||me.role!==V.role||!!L.motim!==!!V.all)V.close();                         // trocou de papel no lobby: corta tudo antes de religar
+    }
+    this.net.setRoster(L.players.filter(p=>p.on&&p.role&&!p.spec&&p.aud!=='off').map(p=>({id:p.id,role:p.role})),L.muffle,L.motim&&L.started);
+    this.on.lobby(L,antes!==novo);
   }
   begin(){
-    const L=this.lobby;L.started=true;L.players=L.players.filter(p=>p.on);L.players.forEach(p=>{delete p.boardFor});
-    this.g=new GameHost({seed:newSeed(),diff:L.diff,parrot:L.parrot,onChange:()=>this.queue(),onFx:(r,f)=>this.fxTo(r,f)});this.share();this.g.start();
+    const L=this.lobby,seed=newSeed();
+    if(!L.duel)return this.play(seed);
+    this.id=uid();this.seed=seed;this.elo({t:'start',id:this.id,seed,ms:ABERTURA});const k=this.net.conns.get(this.link);this.abertura(ABERTURA+Math.min(400,(k&&k.rtt||0)/2));
   }
-  queue(){if(this.q)return;this.q=true;queueMicrotask(()=>{this.q=false;const g=this.g;if(!g)return;ROLES.forEach(r=>{const p=this.lobby.players.find(x=>x.role===r&&x.on);if(!p)return;const v=g.viewFor(r);if(p.id===this.net.id)this.on.view(v);else this.net.send(p.id,{t:'view',v})})})}
+  /* Os dois anfitriões contam a mesma abertura; o A espera o tempo da mensagem chegar ao B. */
+  abertura(ms){const L=this.lobby;this.zeraDuelo();this.rv.st=null;L.started=true;L.intro=true;L.players=L.players.filter(p=>p.on);const seed=this.seed;this.share();this.introT=setTimeout(()=>this.play(seed),ms)}
+  play(seed){
+    const L=this.lobby;L.started=true;L.intro=false;if(!L.duel)L.players=L.players.filter(p=>p.on);this.t0=now();this.lousaDe='';
+    this.g=new GameHost({seed,diff:L.diff,parrot:L.parrot,curses:L.curses,motim:L.motim,duel:L.duel,onChange:()=>this.queue(),onFx:(r,f)=>this.saiFx(r,f),onClean:()=>this.dispara(),onTurn:()=>this.gira()});
+    this.specs().forEach(p=>{p.novo=true});this.share();this.g.start();this.sync();
+  }
+  /* Motim: papéis giram, a lista vai antes da visão nova, e ninguém recebe nada do papel antigo depois disso. */
+  gira(){this.lobby.players.forEach(p=>{if(p.role)p.role=PROXIMO[p.role]});this.lousaDe=ROLES.slice(1).map(r=>{const p=this.lobby.players.find(p=>p.role===r&&p.on&&p.ready);return p?p.id:''}).join();this.share();this.flush();this.lousa()}
+  queue(){if(this.q)return;this.q=true;queueMicrotask(()=>{if(this.q)this.flush()})}
+  flush(){
+    this.q=false;const g=this.g;if(!g)return;ROLES.forEach(r=>{const p=this.lobby.players.find(x=>x.role===r&&x.on);if(!p)return;const v=g.viewFor(r);if(p.id===this.net.id)this.on.view(v);else this.net.send(p.id,{t:'view',v})});
+    this.feed.v=true;this.relato();
+  }
   fxTo(r,f){const p=this.lobby.players.find(x=>x.role===r&&x.on);if(!p)return;if(p.id===this.net.id)this.on.fx(f);else this.net.send(p.id,{t:'fx',f})}
-  endMatch(){this.g=null;this.lobby.started=false;this.lobby.players=this.lobby.players.filter(p=>p.on);this.lobby.players.forEach(p=>{p.ready=false;p.aud='off'});this.share()}
+  saiFx(r,f){this.fxTo(r,f);if(r!=='surdo'||!this.temPlateia())return;if(f.type==='board')this.feed.ops.push(f.op);else if(this.feed.ev.length<14)this.feed.ev.push(f)}
+  voltaLobby(){if(this.ship==='b'){if(!this.rv.on)return this.on.notice('host');return this.elo({t:'re'})}if(this.ship==='a')this.elo({t:'lobby'});this.endMatch()}
+  endMatch(){this.zeraDuelo();this.g=null;this.rv.st=null;this.caixa=[];this.feed={v:false,ev:[],ops:[]};const L=this.lobby;L.started=L.intro=false;L.players=L.players.filter(p=>p.on);L.players.forEach(p=>{p.ready=false;p.aud='off'});this.share()}
+  /* ----- espectadores: ~2,5 pacotes por segundo, e só quando algo muda ----- */
+  temPlateia(){return this.ship==='b'?this.querem:this.specs().some(p=>(p.foco||'a')==='a')}
+  pacote(){const v=this.g.viewFor('surdo');v.me='spec';return v}
+  specTick(){
+    if(!this.g||!this.temPlateia()){this.feed.ev=[];this.feed.ops=[];return}
+    const F=this.feed,B=this.ship==='b',alvo=B?[]:this.specs().filter(p=>(p.foco||'a')==='a'),manda=(m,l)=>{m.ship=B?'b':'a';if(B)this.elo(m);else l.forEach(p=>this.net.send(p.id,m))};
+    const novos=B?(this.novaPlateia?[1]:[]):alvo.filter(p=>p.novo),velhos=B?(this.novaPlateia?[]:[1]):alvo.filter(p=>!p.novo);
+    if(novos.length){manda({t:'sv',v:this.pacote(),ev:[]},novos);emLotes(this.g.board).forEach((ops,i)=>manda({t:'sb',zera:!i,ops},novos));if(!B)novos.forEach(p=>{p.novo=false});this.novaPlateia=false}
+    if(velhos.length){if(F.v||F.ev.length)manda({t:'sv',v:F.v?this.pacote():null,ev:F.ev},velhos);if(F.ops.length)emLotes(F.ops).forEach(ops=>manda({t:'sb',zera:false,ops},velhos))}
+    this.feed={v:false,ev:[],ops:[]};
+  }
+  pedeVista(){if(this.ship!=='a')return;const q=this.specs().some(p=>p.foco==='b');if(q||this.pediu)this.elo({t:'quero',on:q});this.pediu=q}
+  /* ===================== DUELO: elo entre os dois anfitriões ===================== */
+  elo(m){const k=this.link&&this.net.conns.get(this.link);if(!k||!k.c.open)return false;this.net.send(this.link,m);return true}
+  vagaB(id){
+    const livre=!this.rv.on&&!(this.reserva&&now()-this.reserva.at<20000);
+    if(this.rv.on){this.net.send(id,{t:'navio',lead:false,vaga:this.reserva.vaga});return}
+    if(!livre)return this.net.send(id,{t:'navio',espera:true});
+    if(this.lobby.started)return this.net.send(id,{t:'navio',andando:true});
+    this.nB=(this.nB||0)+1;this.reserva={at:now(),vaga:this.lobby.code+'-B'+this.nB,k:uid()};this.net.send(id,{t:'navio',lead:true,vaga:this.reserva.vaga,k:this.reserva.k});
+  }
+  eloChegou(id,m){
+    if(this.ship!=='a'||!this.reserva||m.k!==this.reserva.k||m.ver!==VERSION){this.net.send(id,{t:'bye'});return this.net.kick(id)}
+    this.link=id;this.dito='';this.rv.on=true;this.lobby.players=this.lobby.players.filter(p=>p.id!==id);this.share();this.retoma();if(this.pediu)this.elo({t:'quero',on:true});
+  }
+  eloCaiu(){
+    this.link=null;this.rv.on=false;
+    if(this.ship==='a'){if(!this.lobby.started){this.rv.crew=[0,0,0];this.rv.n=0}else if(this.reserva)this.reserva.at=now()}
+    else if(!this.over)this.religa();
+    this.share();this.pushDuel();
+  }
+  religa(){clearTimeout(this.rt);if(this.over||this.adeus)return;this.rt=setTimeout(()=>{if(this.over||this.rv.on)return;this.net.dial().catch(()=>this.religa())},2000)}
+  /* Depois de uma queda: repete o estado atual, então nada se perde. */
+  retoma(){if(this.st)this.elo({t:'st',...this.st});if(this.res&&this.ship==='a')this.elo({t:'end',id:this.id,res:this.res});this.caixa.splice(0).forEach(kind=>this.elo({t:'sab',id:this.id,kind}));this.pushDuel()}
+  /* Conta ao outro navio só o que mudou: regras (A para B) e quem está a bordo. */
+  contaRival(){
+    if(!this.lobby.duel||!this.link)return;const L=this.lobby,crew=ROLES.map(r=>{const p=L.players.find(x=>x.role===r&&x.on);return p?p.ready&&!p.old?2:1:0}),n=L.players.filter(p=>p.on&&!p.spec&&!p.doca).length;
+    const m=this.ship==='a'?{t:'cfg',crew,n,diff:L.diff,parrot:L.parrot,motim:L.motim,curses:L.curses,jogo:L.started?{id:this.id,seed:this.seed}:null}:{t:'crew',crew,n},s=JSON.stringify(m);
+    if(s!==this.dito&&this.elo(m))this.dito=s;
+  }
+  fromLink(m){
+    const L=this.lobby,B=this.ship==='b';
+    if(m.t==='cfg'&&B){
+      this.rv.on=true;this.rv.crew=m.crew;this.rv.n=m.n;if(!L.started){L.diff=m.diff;L.parrot=m.parrot;L.curses=m.curses;this.setMotimHost(m.motim)}
+      if(this.gotCfg){this.gotCfg();this.gotCfg=null}
+      if(m.jogo&&m.jogo.id!==this.id&&!L.started&&this.lobby.players.some(p=>p.role)){this.id=m.jogo.id;this.seed=m.jogo.seed;this.abertura(300)} // perdeu a largada numa queda: entra direto
+      else if(!m.jogo&&L.started&&this.g&&this.g.over())this.endMatch();
+      this.share();this.retoma();return;
+    }
+    if(m.t==='crew'&&!B){this.rv.crew=m.crew;this.rv.n=m.n;return this.share()}
+    if(m.t==='start'&&B){this.id=m.id;this.seed=m.seed;return this.abertura(m.ms)}
+    if(m.t==='re'&&!B){if(this.g&&this.g.over())this.voltaLobby();return}
+    if(m.t==='lobby'&&B)return this.endMatch();
+    if(m.t==='quero'&&B){this.querem=!!m.on;this.novaPlateia=true;return}
+    if((m.t==='sv'||m.t==='sb')&&!B){this.specs().filter(p=>p.foco==='b').forEach(p=>{p.novo=false;this.net.send(p.id,m)});return}
+    if(m.t==='bye'){this.adeus=B;return this.abandono()}
+    if(m.id!==this.id)return;
+    if(m.t==='st'){const {t,...st}=m;this.rv.st=st;this.pushDuel();if(st.over)this.apura(B?'a':'b',st)}
+    if(m.t==='sab'&&this.g)this.g.sabotage(m.kind);
+    if(m.t==='end'&&B)this.decide(m.res);
+  }
+  relato(){
+    if(!this.lobby.duel||!this.g)return;const g=this.g,o=g.over();
+    const st={id:this.id,solved:g.mods.filter(x=>x.solved).length,total:g.mods.length,strikes:g.strikes,sent:this.sent,got:g.got,turns:g.turns,miss:g.missing.length>0,over:o?g.status:''},s=JSON.stringify(st);
+    if(this.stS===s&&this.st)return;this.stS=s;if(o)st.el=Math.round(this.fins[this.ship]?this.fins[this.ship].el:now()-this.t0);this.st=st;this.elo({t:'st',...st});this.pushDuel();if(o)this.apura(this.ship,st);
+  }
+  /* Sabotagem a cada desarme limpo: as três se alternam a partir de um sorteio. */
+  dispara(){
+    if(!this.lobby.duel||!this.g||this.res||this.g.remaining()<=SABOT_FIM||this.rv.st&&this.rv.st.over)return;
+    const tipos=Object.keys(SABOT).filter(k=>k!=='parrot'||this.lobby.parrot);if(!this.sent)this.sorte=Math.floor(Math.random()*tipos.length);const kind=tipos[(this.sorte+this.sent)%tipos.length];this.sent++;
+    if(!this.elo({t:'sab',id:this.id,kind})&&!this.caixa.length)this.caixa.push(kind);this.g.fx('sent',{kind});
+  }
+  /* Vence quem desarma primeiro ou quem vê o rival explodir. O A espera 0,35 s para comparar chegadas quase juntas. */
+  apura(ship,st){
+    if(this.res||this.fins[ship])return;this.fins[ship]={el:st.el||0,win:st.over==='won'?ship:ship==='a'?'b':'a',por:st.over};
+    if(!this.setT)this.setT=setTimeout(()=>{const f=Object.values(this.fins).sort((a,b)=>a.el-b.el)[0];if(!this.res&&f){const res={win:f.win,por:f.por,el:f.el};if(this.ship==='a')this.elo({t:'end',id:this.id,res});this.decide(res)}},this.ship==='a'?350:2600);
+  }
+  decide(res){if(this.res&&this.res.win===res.win)return;this.res=res;clearTimeout(this.setT);if(this.g&&!this.g.over()){this.fins[this.ship]=this.fins[this.ship]||{el:now()-this.t0};this.g.finish(res.win===this.ship?'won':'lost','rival')}this.pushDuel()}
+  abandono(){
+    const L=this.lobby;this.rv.on=false;this.reserva=null;
+    if(L.started&&!this.res&&(this.g||L.intro)){if(!this.g)this.play(this.seed);const res={win:this.ship,por:'fuga',el:now()-this.t0};this.decide(res);this.link=null;return this.share()}
+    this.link=null;this.rv.crew=[0,0,0];this.rv.n=0;if(this.ship==='b'&&!L.started)return this.on.notice('host');this.share();this.pushDuel();
+  }
+  /* Resumo do Duelo para a tripulação (só números) e para a plateia. */
+  pushDuel(){
+    const L=this.lobby;if(!L.duel)return;const X=this.ship,Y=X==='a'?'b':'a',d={ship:X,on:this.rv.on,[X]:this.st,[Y]:this.rv.st,res:this.res};
+    L.players.forEach(p=>{if(p.on&&p.id!==this.net.id&&!p.doca)this.net.send(p.id,{t:'duel',d})});this.on.duel(d);
+  }
   /* ----- ações da interface ----- */
   setRole(role){if(this.role===role)return;this.voice.close();this.toHost({t:'role',role})}
-  async setReady(){const role=this.role;if(!role)return;const s=await this.voice.open(role);if(s==='off'||this.role!==role)return;this.toHost({t:'aud',s,muted:this.voice.muted});return s}
+  async setReady(){const role=this.role,all=!!this.lobby.motim;if(!role)return;const s=await this.voice.open(role,all);if(s==='off'||!this.role)return;if(this.role!==role){if(!all||!this.lobby.started)return;this.voice.turn(this.role)}this.toHost({t:'aud',s,muted:this.voice.muted});return s}
   unready(){this.voice.close();this.toHost({t:'unready'})}
   setMuted(v){this.voice.setMuted(v);this.toHost({t:'aud',s:this.voice.state,muted:v})}
   setMuffle(v){this.toHost({t:'muffle',v})}setDiff(v){this.toHost({t:'diff',v})}setParrot(v){this.toHost({t:'parrot',v})}
+  setCurse(k,v){this.toHost({t:'curse',k,v})}setMotim(v){this.toHost({t:'motim',v})}
+  toSpec(){this.voice.close();this.toHost({t:'spec'})}toShip(v){this.toHost({t:'nave',v})}setFocus(v){this.focus=v;this.toHost({t:'foco',v})}
   start(){this.toHost({t:'begin'})}backToLobby(){this.toHost({t:'lobby'})}
-  act(a){this.toHost({t:'act',a})}
+  act(a){if(!this.spec)this.toHost({t:'act',a})}
   stopVoice(){this.voice.close()}                           // fim de partida: microfone desligado e ligações encerradas
-  leave(){this.over=true;clearTimeout(this.rt);clearInterval(this.loop);if(this.isHost&&this.lobby)this.lobby.players.forEach(p=>{if(p.id!==this.net.id)this.net.send(p.id,{t:'bye'})});this.g=null;const n=this.net;n.voice.close();setTimeout(()=>n.close(),this.isHost?250:0)}
+  leave(){this.over=true;clearTimeout(this.rt);clearInterval(this.loop);clearTimeout(this.introT);clearTimeout(this.setT);if(this.isHost&&this.lobby){this.lobby.players.forEach(p=>{if(p.id!==this.net.id)this.net.send(p.id,{t:'bye'})});this.elo({t:'bye'})}this.g=null;const n=this.net;n.voice.close();setTimeout(()=>n.close(),this.isHost?250:0)}
 }
 /* Treino solo: mesma regra, mesmas visões filtradas, sem rede e sem microfone. */
 class Training{
   constructor(on){this.on=on;this.training=true;this.role='surdo';this.voice={state:'off',levels:()=>({cego:0,surdo:0,mudo:0}),muted:false}}
-  start(diff){this.diff=diff;this.g=new GameHost({seed:newSeed(),diff,training:true,parrot:Pref.get('louro','1')==='1',onChange:()=>this.push(),onFx:(r,f)=>{if(r===this.role||f.type==='board')this.on.fx(f)}});clearInterval(this.loop);this.loop=setInterval(()=>this.g.tick(),100);this.g.start()}
+  start(diff){this.diff=diff;this.g=new GameHost({seed:newSeed(),diff,training:true,parrot:Pref.get('louro','1')==='1',onChange:()=>this.push(),onFx:(r,f)=>{if(r===this.role||f.type==='board'&&this.role!=='mudo')this.on.fx(f)}});clearInterval(this.loop);this.loop=setInterval(()=>this.g.tick(),100);this.g.start()}
   push(){if(this.q)return;this.q=true;queueMicrotask(()=>{this.q=false;if(this.g)this.on.view(this.g.viewFor(this.role))})}
-  swap(role){this.g.dropHold();this.role=role;this.push()}
+  swap(role){this.g.dropHold();this.role=role;this.q=false;this.on.view(this.g.viewFor(role));if(role!=='cego')this.on.fx({type:'board',op:{k:'lote',zera:true,ops:this.g.board}})}
   act(a){this.g.dispatch(this.role,a)}
   stopVoice(){}
   leave(){clearInterval(this.loop);this.g=null}
@@ -1330,6 +1580,7 @@ class SceneManager{
     if(type==='solved'){this.crew.surdo.b.v+=3;this.crew.cego.b.v+=2;this.crew.mudo.b.v+=3}
     if(type==='knock')this.knock(x.from);
     if(type==='act')this.hand(x);
+    if(type==='trovao'){this.trov=1;this.shake(.4,.05)}
     if(type==='shoo')this.loro.fuga=true;
     if(type==='chalk'){const M=this.crew.mudo;this.reach('mudo',1,[1.75+Math.random()*.35,.75+Math.random()*.3,1.75],520);M.q.v+=.6}
     if(type==='lose'){this.end='lose';if(this.body)this.body.visible=false;this.clockG.visible=false;this.spawn('cloud',[0,1.2,1]);this.spawn('cloud',[0,.8,.4]);this.spawn('spark',[0,1.4,1.6]);this.shake(.9,.26);ROLES.forEach(r=>this.crew[r].b.v+=5)}
@@ -1475,13 +1726,13 @@ class SceneManager{
   /* ----- animação: molas simples, sem física pesada ----- */
   spring(o,to,k,c,dt){o.v+=((to-o.y)*k-o.v*c)*dt;o.y+=o.v*dt}
   step(dt){
-    const T=this.T,t=this.t,low=this.low&&!this.end;this.mood+=((low?1:0)-this.mood)*Math.min(1,dt*2);
+    const T=this.T,t=this.t,low=this.low&&!this.end;this.mood+=((low?1:this.curto&&!this.end?.22:0)-this.mood)*Math.min(1,dt*2);const onda=this.storm&&!this.end?1:0;
     if(Math.abs(this.zoomTo-this.zoom)>.002){this.zoom+=(this.zoomTo-this.zoom)*Math.min(1,dt*7);this.fit()}
     if(this.shakeT>0)this.shakeT-=dt;const s=Math.max(0,this.shakeT)*this.shakeA*3*(1-this.zoom*.5);
     this.cam.position.set(this.camP[0]+Math.sin(t*71)*s,this.camP[1]+Math.cos(t*83)*s,this.camP[2]);
     /* cabine: balanço e cor */
-    this.swing=(this.swing||0)+dt*(1.3+this.mood*3.2);const sw=Math.sin(this.swing);this.lamp.rotation.z=sw*(.09+this.mood*.13);this.lamp.rotation.x=Math.cos(this.swing*.7)*.05;
-    this.cam.rotation.z=this.rot+Math.sin(this.swing*.5)*(.004+this.mood*.009)*(1-this.zoom);this.drapes.forEach((d,i)=>{d.rotation.z=Math.sin(this.swing*.8+i)*(.02+this.mood*.03)});
+    this.swing=(this.swing||0)+dt*(1.3+this.mood*3.2);const sw=Math.sin(this.swing);this.lamp.rotation.z=sw*(.09+this.mood*.13+onda*.2);this.lamp.rotation.x=Math.cos(this.swing*.7)*.05;
+    this.cam.rotation.z=this.rot+Math.sin(this.swing*.5)*(.004+this.mood*.009+onda*.022)*(1-this.zoom*.7);this.drapes.forEach((d,i)=>{d.rotation.z=Math.sin(this.swing*.8+i)*(.02+this.mood*.03)});
     const pul=this.mood*(.5+.5*Math.sin(t*7));this.hemi.color.setRGB(1,.93-.36*pul,.82-.58*pul);this.halo.scale.setScalar(1+.05*Math.sin(t*9)+this.mood*.15*Math.sin(t*17));
     this.sea.offset.x=(t*.02)%1;this.sea.offset.y=Math.sin(this.swing)*.02;
     this.stepParts(dt);this.loose.forEach(o=>{o.v-=14*dt;o.y+=o.v*dt;if(o.y<=0){o.y=0;if(o.v<-1.2){o.v*=-.3}else o.v=0;o.r*=.6}o.G.position.y=o.y;o.G.rotation.z=o.r*Math.min(1,o.y*4)});
@@ -1494,8 +1745,8 @@ class SceneManager{
     if(!this.drag){this.yaw+=(this.yawTo-this.yaw)*(1-Math.exp(-dt*6.5));this.pitch+=(this.pitchTo-this.pitch)*(1-Math.exp(-dt*5))}
     this.body.rotation.y=this.yaw;this.root.rotation.x=this.pitch;this.spring(this.hop,0,170,9,dt);if(this.hop.y<0){this.hop.y=0;this.hop.v=Math.abs(this.hop.v)*.3}
     const sq=Math.max(-.07,Math.min(.07,this.hop.v*.035));this.root.position.y=this.hop.y;this.root.scale.set(1-sq*.6,1+sq,1-sq*.6);
-    const f=low?26:9;this.fuse.scale.setScalar(1+.4*Math.sin(t*f)+this.mood*.4);this.fuse.rotation.set(t*f*.3,t*f*.2,0);
-    if(!this.end&&Math.random()<dt*(low?38:9)){this.spawn('fuse',this.fuse.getWorldPosition(new T.Vector3()).toArray())}
+    this.root.rotation.z=onda*Math.sin(t*1.5)*.035;if(this.trov>0)this.trov-=dt*1.6;this.halo.scale.multiplyScalar(1+Math.max(0,this.trov||0)*1.5);const f=low?(this.curto?34:26):this.curto?17:9;this.fuse.scale.setScalar(1+.4*Math.sin(t*f)+this.mood*.4);this.fuse.rotation.set(t*f*.3,t*f*.2,0);
+    if(!this.end&&Math.random()<dt*(low?38:this.curto?20:9)){this.spawn('fuse',this.fuse.getWorldPosition(new T.Vector3()).toArray())}
     /* Com 5 ou mais módulos o barril dá mais de uma volta: só as faces próximas existem de cada vez. */
     this.faces.forEach((F,i)=>{let a=this.yaw+i*this.passo;a-=Math.round(a/this.volta)*this.volta;F.G.rotation.y=a-this.yaw;F.G.visible=Math.abs(a)<1.82});
     this.stepBird(dt);if(this.clockQ>0){this.clockQ=Math.max(0,this.clockQ-dt*3)}this.clockG.scale.y=1-.25*Math.sin((this.clockQ||0)*Math.PI);
@@ -1548,8 +1799,60 @@ class SceneManager{
   }
 }
 
+/* ===================== DUEL_INTRO (canvas 2D: dois navios, canhões e título) =====================
+   Cada navio é desenhado uma vez só; a cada quadro ele é apenas carimbado com balanço. */
+class DuelIntro{
+  constructor(cv){this.cv=cv;this.t=0;this.puffs=[];this.shots=[[.95,-1],[1.5,1],[2.05,-1],[2.5,1],[2.85,-1],[2.95,1]];this.size();this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.last=performance.now();this.raf=requestAnimationFrame(t=>this.frame(t))}
+  size(){
+    const d=Math.min(2,devicePixelRatio||1),w=this.cv.clientWidth,h=this.cv.clientHeight;if(!w||!h||this.w===w&&this.h===h)return;this.w=w;this.h=h;this.d=d;this.cv.width=Math.round(w*d);this.cv.height=Math.round(h*d);
+    this.s=Math.min(w*.4,h*.78)/300;this.sprite={a:this.ship(NAVIO.a),b:this.ship(NAVIO.b)};
+    const g=this.cv.getContext('2d');this.ceu=g.createLinearGradient(0,0,0,h);[[0,'#17324f'],[.45,'#c2563f'],[.7,'#ffb447']].forEach(([k,c])=>this.ceu.addColorStop(k,c));
+  }
+  /* Navio olhando para a direita, em um quadro de 300 × 300; o Navio B é o mesmo desenho espelhado. */
+  ship(N){
+    const c=document.createElement('canvas'),k=this.s*this.d;c.width=c.height=Math.ceil(300*k);const g=c.getContext('2d');g.scale(k,k);g.lineJoin=g.lineCap='round';g.strokeStyle='#1C1917';
+    const P=(d,f,l=6)=>{const p=new Path2D(d);if(f){g.fillStyle=f;g.fill(p)}if(l){g.lineWidth=l;g.stroke(p)}};
+    P('M92 40V214M178 22V214','',13);P('M92 42V212M178 24V212','',0);g.strokeStyle='#a86b34';P('M92 42V212M178 24V212','',6);g.strokeStyle='#1C1917';
+    P('M236 206L286 168','',12);g.strokeStyle='#a86b34';P('M236 206L286 168','',5);g.strokeStyle='#1C1917';
+    P('M178 24q-20-12-44 2 22 6 44 16z',N.cor,5);
+    P('M54 62q40 12 78 0 16 46 0 92-38 14-78 0 18-46 0-92z','#FFF8EA');P('M58 92q38 10 78 0l3 28q-42 12-79 0z',N.cor,0);P('M54 62q40 12 78 0 16 46 0 92-38 14-78 0 18-46 0-92z','');
+    P('M140 50q42 14 84 0 20 56 0 112-42 16-84 0 20-56 0-112z',N.cor);
+    g.save();g.translate(156,78);g.scale(2.5,2.5);
+    if(N.ic==='anchor'){g.lineWidth=5.5;const a=new Path2D('M12 7v14M7 10h10M3 14q1 8 9 8t9-8');g.stroke(a);g.strokeStyle='#FFF8EA';g.lineWidth=2.6;g.stroke(a);g.strokeStyle='#1C1917';g.beginPath();g.arc(12,4,2.6,0,7);g.lineWidth=4.8;g.stroke();g.strokeStyle='#FFF8EA';g.lineWidth=2;g.stroke()}
+    else{g.lineWidth=1.8;g.fillStyle='#FFF8EA';const a=new Path2D('M12 2c-6 0-9 4-9 8.500 0 3 1.500 4.500 3.500 5.500v4h11v-4c2-1 3.500-2.500 3.500-5.500C21 6 18 2 12 2z');g.fill(a);g.stroke(a);g.fillStyle='#1C1917';g.beginPath();g.arc(8,11,2.3,0,7);g.arc(16,11,2.3,0,7);g.fill();g.stroke(new Path2D('M10 17v3M14 17v3'))}
+    g.restore();
+    P('M22 176l34 8v26h160l36-14q-6 60-46 74H74q-44-20-52-94z','#8a5530',7);P('M28 212q100 26 214 0l-4 14q-104 24-206 0z',N.cor,4);P('M44 246q90 18 176 0','',3);
+    for(const x of [84,126,168]){P(`M${x-11} 228h22v18h-22z`,'#1C1917',3);P(`M${x} 231h22v11h-22z`,'#46505a',4)}
+    P('M24 178h28v16H24z','#ffe08a',4);return c;
+  }
+  frame(t){
+    const dt=Math.min(.05,(t-this.last)/1000);this.last=t;this.t+=dt;this.draw(dt);this.raf=requestAnimationFrame(q=>this.frame(q));
+  }
+  draw(dt){
+    if(!this.w)return;const g=this.cv.getContext('2d'),{w,h,t,s}=this,Y=h*.8;g.setTransform(this.d,0,0,this.d,0,0);
+    const tremor=this.puffs.some(p=>p.t<.12)?3:0;g.fillStyle=this.ceu;g.fillRect(0,0,w,h);g.translate(Math.sin(t*90)*tremor,Math.cos(t*80)*tremor);
+    g.fillStyle='#ffe08a';g.beginPath();g.arc(w/2,Y-h*.1,h*.15,0,7);g.fill();
+    const onda=(y,cor,v,a)=>{g.beginPath();g.moveTo(-9,h+9);for(let x=-9;x<=w+18;x+=18)g.lineTo(x,y+Math.sin(x*.022+t*v)*a+Math.sin(x*.051-t*v*.7)*a*.4);g.lineTo(w+18,h+9);g.closePath();g.fillStyle=cor;g.fill();g.lineWidth=4;g.strokeStyle='#1C1917';g.stroke()};
+    onda(Y-h*.03,'#1d6d86',1.1,h*.014);
+    const entra=1-Math.pow(1-Math.min(1,t/.85),3),pos={};
+    for(const [k,f] of [['a',1],['b',-1]]){
+      const x=w/2-f*(w*.5+160*s-(w*.27+160*s)*entra),y=Y+Math.sin(t*2.1+f)*h*.014,r=Math.sin(t*1.7+f)*.045;pos[f]=[x,y];
+      g.save();g.translate(x,y);g.scale(f,1);g.rotate(r-(this.recuo&&this.recuo[0]===f?this.recuo[1]*.1:0));g.drawImage(this.sprite[k],-150*s,-250*s,300*s,300*s);g.restore();
+    }
+    if(this.recuo){this.recuo[1]-=dt*4;if(this.recuo[1]<=0)this.recuo=null}
+    while(this.shots.length&&t>=this.shots[0][0]){const f=-this.shots.shift()[1],[x,y]=pos[f];this.recuo=[f,1];Snd.canhao();vibrate(30);for(let i=0;i<7;i++)this.puffs.push({x:x+f*70*s,y:y-14*s,vx:f*(50+i*34)*s,vy:(Math.random()-.6)*60*s,r:(16+Math.random()*20)*s,t:-i*.02,f:!i})}
+    this.puffs=this.puffs.filter(p=>(p.t+=dt)<.85);
+    for(const p of this.puffs){if(p.t<0)continue;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;const k=p.t/.85,r=p.r*Math.min(1,p.t*9)*(1-Math.max(0,k-.5)*1.9);if(r<=0)continue;
+      if(p.f&&p.t<.16){g.fillStyle='#FFE27A';g.strokeStyle='#1C1917';g.lineWidth=3;g.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,q=(i%2?20:46)*s;g.lineTo(p.x+Math.cos(a)*q,p.y+Math.sin(a)*q)}g.closePath();g.fill();g.stroke();continue}
+      g.fillStyle='#FFF8EA';g.strokeStyle='#1C1917';g.lineWidth=3;g.beginPath();g.arc(p.x,p.y,r,0,7);g.stroke();g.fill()}
+    onda(Y+h*.05,'#1f8a86',1.6,h*.017);onda(Y+h*.13,'#146b6b',2,h*.02);
+  }
+  dispose(){cancelAnimationFrame(this.raf);this.ro.disconnect();this.sprite=null}
+}
+
 /* ===================== UI (telas; só desenha o que a visão filtrada traz) ===================== */
-const U={scr:'menu',net:null,view:null,at:0,diff:Pref.get('diff','facil'),code:'',err:'',busy:false,focus:0,sel:0,press:null,zoom:false,big:false,wide:false,page:'wires',cell:null,layer:'',gone:'',role:null,built:'',lv:{cego:0,surdo:0,mudo:0}};
+const U={scr:'menu',net:null,view:null,at:0,diff:Pref.get('diff','facil'),code:'',err:'',busy:false,focus:0,sel:0,press:null,zoom:false,big:false,wide:false,page:'wires',cell:null,layer:'',gone:'',role:null,built:'',lv:{cego:0,surdo:0,mudo:0},duel:null,intro:null,sheet:false,menu:false,turned:false};
+const veBomba=()=>U.view&&(U.view.me==='surdo'||U.view.me==='spec');
 let SM=null,chalk=null,slate=null,wake=null;
 const app=$('#app');
 const U_IC={
@@ -1578,69 +1881,110 @@ function menu(){
   app.innerHTML=`<div class="screen two"><div class="hero"><h1>Bomba ao Mar!</h1><p>Um não vê, um não ouve, um não fala</p><div class="trio" style="margin-top:10px">${ROLES.map(r=>avatar(r)).join('')}</div></div>
   <div class="col">${segDiff(U.diff)}<div class="hint" id="dtxt">${diffTxt(U.diff)}</div>
   <button class="btn big" data-a="create" ${U.busy?'disabled':''}>${U.busy==='create'?'Criando a sala…':'Criar sala para 3'}</button>
+  <button class="btn big red" data-a="createduel" ${U.busy?'disabled':''}>${U.busy==='duel'?'Preparando os navios…':'Duelo 3v3: navio contra navio'}</button>
   <form class="row" id="fjoin"><input class="room" id="code" maxlength="4" value="${U.code}" placeholder="CÓDIGO" aria-label="Código da sala, 4 letras ou números" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><button class="btn sec big" style="flex:0 0 132px" ${U.busy?'disabled':''}>${U.busy==='join'?'Entrando…':'Entrar'}</button></form>
   ${U.err?`<div class="warn" role="alert">${U.err}</div>`:httpsWarn()}
   <button class="btn perg" data-a="train" ${U.busy?'disabled':''}>Treino solo: conhecer os módulos</button></div><div class="ver">v${VERSION}</div></div>`;
 }
 const AUD={off:['Falta tocar em Pronto',''],mic:['Microfone ok','ok'],silent:['Ouvindo, microfone travado','ok'],denied:['Sem microfone','bad'],insecure:['Sem microfone (falta https)','bad']};
+const relogio=ms=>{const s=Math.round(ms);return `${Math.floor(s/60)}min${s%60?String(s%60).padStart(2,'0'):''}`};
+const pragas=L=>Object.keys(PRAGA).filter(k=>L.curses[k]).map(k=>PRAGA[k].nome);
+const regrasTxt=L=>{const e=L.curses.sudden?0:DIFF[L.diff].erros;return `<b>${DIFF[L.diff].sub}:</b> ${qtdMods(L.diff)} módulos, ${relogio(tempoDe(L.diff,L.curses))}, ${e?`${e} erro${e>1?'s':''} tolerado${e>1?'s':''}`:'nenhum erro tolerado'}${DIFF[L.diff].vira?', regras que mudam a resposta':''}. <b>Ligado:</b> ${[L.parrot&&'Papagaio',L.motim&&'Motim',...pragas(L)].filter(Boolean).join(', ')||'nada extra'}.`};
+const selo=k=>`<span class="selo" style="background:${NAVIO[k].cor}">${ic(NAVIO[k].ic,26)}</span>`;
+/* Folha de regras: o anfitrião muda, os outros só leem. */
+function folha(L,pode){
+  const liga=(a,v,on,nome,desc)=>`<div class="rg"><div><b>${nome}</b><small>${desc}</small></div><div class="seg">${[['1','Ligado'],['0','Desligado']].map(([k,t])=>`<button data-a="${a}" data-v="${v+k}" class="${on===(k==='1')?'on':''}" aria-pressed="${on===(k==='1')}" ${pode?'':'disabled'}>${t}</button>`).join('')}</div></div>`;
+  return `<div class="layer thin"><div class="box regras"><div class="top"><h2>Regras da partida</h2><button class="btn" data-a="sheet">Fechar</button></div>
+  ${liga('parrot','',L.parrot,'Papagaio','Pousa na bomba, imita bipes e tampa a lousa ou o manual.')}
+  ${liga('motim','',L.motim,'Motim',`Os papéis giram a cada ${MOTIM[L.diff]} s: Cego vira Surdo, Surdo vira Mudo, Mudo vira Cego. Os três liberam o microfone; o Mudo da vez fica travado.`)}
+  <h3>Maldições do Mar</h3>${Object.entries(PRAGA).map(([k,p])=>liga('curse',k+':',L.curses[k],p.nome,p.desc)).join('')}
+  ${pode?'':`<div class="hint">${L.duel?'Quem criou o duelo escolhe as regras, e elas valem para os dois navios.':'O anfitrião escolhe as regras.'}</div>`}</div></div>`;
+}
+/* Duelo: quem entrou com o código escolhe um navio ou só assiste. */
+function doca(){
+  const L=U.net.lobby,a=ROLES.map(r=>{const p=L.players.find(x=>x.role===r&&x.on);return p?1:0}),b=L.rival.crew,n=x=>x.filter(Boolean).length,sp=L.players.filter(p=>p.spec&&p.on).length;
+  const card=(k,c)=>{const N=NAVIO[k],cheio=n(c)>2||L.started&&(k==='a'?n(c)>2:!L.rival.on);return `<button class="navio" data-a="nave" data-v="${k}" style="--c:${N.cor}" ${cheio||U.busy?'disabled':''}>${selo(k)}<h3>${N.nome}</h3><b>${N.time}</b><div class="vagas">${ROLES.map((r,i)=>`<span class="${c[i]?'':'livre'}">${fa(r)}<small>${c[i]?'Ocupado':'Livre'}</small></span>`).join('')}</div></button>`};
+  app.innerHTML=`<div class="screen"><div class="top"><button class="btn perg" data-a="leave">Sair</button><h2>Duelo <b>${L.code}</b></h2><button class="btn sec" data-a="share">Convidar</button></div>
+  <div class="frota">${card('a',a)}<div class="vs">VS</div>${card('b',b)}</div>
+  <div class="under"><div class="hint">${regrasTxt(L)}${L.started?' O duelo já começou.':L.rival.on?'':' A primeira pessoa a entrar no Navio B comanda a sala dele e precisa ficar com o jogo aberto.'}</div><button class="btn big sec" data-a="spec" ${sp>=MAX_SPEC?'disabled':''}>${sp>=MAX_SPEC?'Plateia cheia (4 de 4)':'Só assistir'}</button></div></div>`;
+  wakeBtn();
+}
 function lobby(){
-  U.scr='lobby';U.built='';const R=U.net,L=R.lobby,me=R.me,host=R.isHost;if(!me)return;
+  U.scr='lobby';U.built='';const R=U.net,L=R.lobby,me=R.me,host=R.isHost;if(!me)return;if(me.doca)return doca();
+  const rola=$('.regras')?$('.regras').scrollTop:0,D=L.duel,manda=host&&L.ship!=='b',plat=L.players.filter(p=>p.spec&&p.on).length;
   const falta=ROLES.filter(r=>!L.players.some(p=>p.role===r&&p.on&&p.ready));
-  const cards=ROLES.map(r=>{const p=L.players.find(x=>x.role===r),mine=p&&p.id===me.id,q=ROLE[r],trava=(p&&p.on&&!mine)||me.ready||(L.started&&me.role);
+  const cards=ROLES.map(r=>{const p=L.players.find(x=>x.role===r),mine=p&&p.id===me.id,q=ROLE[r],trava=(p&&p.on&&!mine)||me.ready||(L.started&&me.role&&!me.spec);
     const st=!p?'<span class="chip">Livre</span>':!p.on?'<span class="chip bad">Caiu</span>':p.old?'<span class="chip bad">Versão antiga: recarregue a página</span>':`<span class="chip ${AUD[p.aud][1]}">${mine?'Você':'Outro jogador'}: ${AUD[p.aud][0]}</span>`;
     return `<button class="card ${mine?'on':''}" data-a="role" data-v="${r}" ${trava?'disabled':''}>${fa(r)}<div><h3 style="color:${{cego:'#b3202e',surdo:'#a35c00',mudo:'#0d6f68'}[r]}">${q.tit}</h3>${st}</div><ul><li><b>Vê:</b> ${q.ve}</li><li><b>Ouve:</b> ${q.ouve}</li><li><b>Fala:</b> ${q.fala}</li></ul></button>`}).join('');
   const canMuf=host||me.role==='surdo';
-  const pronto=!me.role?'<button class="btn big" disabled>Escolha um pirata</button>':!me.ready?`<button class="btn big" data-a="ready" ${U.busy?'disabled':''}>${U.busy==='mic'?'Abrindo o áudio…':me.role==='mudo'?'Pronto (só ouvir)':'Pronto (ligar microfone)'}</button>`:
-    host&&!L.started?`<div class="row"><button class="btn sec" data-a="unready">Trocar</button><button class="btn big g" data-a="begin" ${falta.length?'disabled':''}>${falta.length?'Falta: '+falta.map(r=>ROLE[r].curto).join(', '):'Começar'}</button></div>`:
-    `<div class="row"><button class="btn sec" data-a="unready">Trocar</button><div class="g hint" style="text-align:center">${falta.length?'Falta ficar pronto: '+falta.map(r=>ROLE[r].tit).join(', '):'Todos prontos. O anfitrião começa a partida.'}</div></div>`;
+  const rivalOk=!D||L.rival.on&&L.rival.crew.every(x=>x===2);
+  const pronto=me.spec?`<div class="chip ok" style="font-size:15px;padding:9px 12px;text-align:center">Você é espectador: só assiste, sem microfone.</div><div class="hint" style="text-align:center">${L.started?'A partida está em andamento.':'A partida aparece aqui quando começar.'} Para jogar, toque em um pirata livre.</div>`:!me.role?'<button class="btn big" disabled>Escolha um pirata</button>':!me.ready?`<button class="btn big" data-a="ready" ${U.busy?'disabled':''}>${U.busy==='mic'?'Abrindo o áudio…':me.role==='mudo'&&!L.motim?'Pronto (só ouvir)':'Pronto (ligar microfone)'}</button>`:
+    manda&&!L.started?`<div class="row"><button class="btn sec" data-a="unready">Trocar</button><button class="btn big g" data-a="begin" ${falta.length||!rivalOk?'disabled':''}>${falta.length?'Falta: '+falta.map(r=>ROLE[r].curto).join(', '):!rivalOk?'Falta o Navio B':D?'Começar o duelo':'Começar'}</button></div>`:
+    `<div class="row"><button class="btn sec" data-a="unready">Trocar</button><div class="g hint" style="text-align:center">${falta.length?'Falta ficar pronto: '+falta.map(r=>ROLE[r].tit).join(', '):D?(L.ship==='b'?'Seu navio está pronto. O Navio A começa o duelo.':'Seu navio está pronto.'):'Todos prontos. O anfitrião começa a partida.'}</div></div>`;
   const sem=me.aud==='denied'?'<div class="warn">O navegador não liberou o microfone. Você entra só ouvindo. Para falar, libere o microfone nas permissões do site e toque em Trocar.</div>':me.aud==='insecure'?httpsWarn():'';
-  app.innerHTML=`<div class="screen"><div class="top"><button class="btn perg" data-a="leave">Sair</button><h2>Sala <b>${L.code}</b></h2><button class="btn sec" data-a="share">Convidar</button></div>
+  app.innerHTML=`<div class="screen"><div class="top"><button class="btn perg" data-a="leave">Sair</button>${D?`<h2 class="nv">${selo(L.ship)} ${NAVIO[L.ship].nome} <b>${L.code}</b></h2>`:`<h2>Sala <b>${L.code}</b></h2>`}<button class="btn sec" data-a="share">Convidar</button></div>
   <div class="cards">${cards}</div>
-  <div class="under"><div class="col">${host?segDiff(L.diff,L.started):''}<div class="hint"><b ${host?'hidden':''}>${DIFF[L.diff].sub}, ${qtdMods(L.diff)} módulos:</b> ${diffTxt(L.diff)}</div>
-   <div class="ops"><div><div class="lbl">Surdo ouve o Cego</div><div class="seg">${[['abafado','Abafado'],['silencio','Nada']].map(([k,t])=>`<button data-a="muffle" data-v="${k}" class="${L.muffle===k?'on':''}" aria-pressed="${L.muffle===k}" ${canMuf?'':'disabled'}>${t}</button>`).join('')}</div></div><div><div class="lbl">Papagaio</div><div class="seg">${[['1','Ligado'],['0','Desligado']].map(([k,t])=>`<button data-a="parrot" data-v="${k}" class="${L.parrot===(k==='1')?'on':''}" aria-pressed="${L.parrot===(k==='1')}" ${host&&!L.started?'':'disabled'}>${t}</button>`).join('')}</div></div></div></div>
-   <div class="col">${sem}${pronto}<div class="hint" style="text-align:center">Use fones de ouvido: sem eles, o som da bomba e as vozes vazam para os microfones.</div></div></div></div>`;
+  <div class="under"><div class="col">${manda?segDiff(L.diff,L.started):''}<div class="hint">${regrasTxt(L)}</div>${D?`<div class="rivais">${selo(L.ship==='a'?'b':'a')}<div class="g"><b>${NAVIO[L.ship==='a'?'b':'a'].nome}</b><small>${!L.rival.on?(L.ship==='a'?'Esperando alguém escolher o Navio B com o mesmo código':'Sem contato, tentando de novo'):L.rival.crew.map((x,i)=>ROLE[ROLES[i]].curto+(x===2?' pronto':x?' escolhendo o áudio':' livre')).join(' · ')}</small></div></div>`:''}
+   <div class="ops"><div><div class="lbl">Surdo ouve o Cego</div><div class="seg">${[['abafado','Abafado'],['silencio','Nada']].map(([k,t])=>`<button data-a="muffle" data-v="${k}" class="${L.muffle===k?'on':''}" aria-pressed="${L.muffle===k}" ${canMuf?'':'disabled'}>${t}</button>`).join('')}</div></div><div><div class="lbl">Motim e Maldições</div><button class="btn perg" style="width:100%" data-a="sheet">${manda&&!L.started?'Escolher regras':'Ver regras'}</button></div></div></div>
+   <div class="col">${sem}${pronto}${!me.ready&&!me.spec&&!host&&!D?`<button class="btn perg" data-a="spec" ${plat>=MAX_SPEC?'disabled':''}>${plat>=MAX_SPEC?'Plateia cheia (4 de 4)':'Só assistir como espectador'}</button>`:''}${D&&!me.ready&&!me.spec&&!(host&&L.ship==='a')&&!L.started?'<button class="btn perg" data-a="docas">Trocar de navio</button>':''}${plat?`<div class="hint" style="text-align:center">${plat} espectador${plat>1?'es':''} na plateia</div>`:''}<div class="hint" style="text-align:center">Use fones de ouvido: sem eles, o som da bomba e as vozes vazam para os microfones.</div></div></div></div>${U.sheet?folha(L,manda&&!L.started):''}`;
+  if($('.regras'))$('.regras').scrollTop=rola;
   wakeBtn();
 }
-async function create(){
-  Snd.init();U.err='';U.busy='create';menu();const R=U.net=new Room(handlers());
-  try{await R.create(U.diff);U.busy=false;if(U.net===R)lobby()}catch(e){fail(R,'Não consegui abrir a sala. Confira a internet e tente de novo.')}
+async function create(duelo){
+  Snd.init();U.err='';U.busy=duelo?'duel':'create';U.sheet=false;menu();const R=U.net=new Room(handlers());
+  try{await R.create(U.diff,!!duelo);U.busy=false;if(U.net===R)lobby()}catch(e){fail(R,'Não consegui abrir a sala. Confira a internet e tente de novo.')}
 }
 async function join(){
-  const c=$('#code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');U.code=c;if(c.length!==4){U.err='O código tem 4 letras ou números.';return menu()}
+  const c=($('#code')||{value:U.code}).value.toUpperCase().replace(/[^A-Z0-9]/g,'');U.code=c;if(c.length!==4){U.err='O código tem 4 letras ou números.';return menu()}
   Snd.init();U.err='';U.busy='join';menu();const R=U.net=new Room(handlers());
   try{await R.enter(c);U.busy=false;if(U.net===R&&U.scr==='menu')lobby()}catch(e){fail(R,`Não encontrei a sala ${c}. Confira o código e se o anfitrião continua com a sala aberta.`)}
+}
+/* Navio B: sai da sala do A e abre (ou entra em) a sala do outro navio. O código que as pessoas usam continua o mesmo. */
+async function paraB(m){
+  const velho=U.net,cod=velho.lobby.code;velho.leave();U.busy='nave';const R=U.net=new Room(handlers());app.innerHTML=`<div class="screen"><h2 style="text-align:center;font-size:30px">Subindo no Navio B…</h2></div>`;U.scr='menu';
+  try{if(m.lead)await R.lead(cod,m.vaga,m.k);else await R.enter(m.vaga);U.busy=false;if(U.net===R&&U.scr==='menu')lobby()}catch(e){U.code=cod;fail(R,'Não consegui abrir o Navio B. Entre de novo com o código '+cod+'.')}
 }
 function fail(R,msg){R.leave();if(U.net!==R)return;U.net=null;U.busy=false;U.err=msg;menu()}
 async function share(){
   const url=location.origin==='null'||location.protocol==='file:'?'':location.origin+location.pathname+'?sala='+U.net.lobby.code,text='Entre na minha sala do Bomba ao Mar! Código: '+U.net.lobby.code;
   try{if(navigator.share){await navigator.share({title:'Bomba ao Mar!',text,...(url?{url}:{})});return}}catch(e){if(e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(url||U.net.lobby.code);toast(url?'Link da sala copiado.':'Código copiado.')}catch(e){toast('Passe o código '+U.net.lobby.code+' para os outros dois.')}
+  try{await navigator.clipboard.writeText(url||U.net.lobby.code);toast(url?'Link da sala copiado.':'Código copiado.')}catch(e){toast('Passe o código '+U.net.lobby.code+' para os outros.')}
 }
 /* ---------- eventos da sala ---------- */
 function handlers(){
   let R;const mine=f=>(...a)=>{if(U.net&&(!R||U.net===R)){R=U.net;f(...a)}};
   return {
-    lobby:mine((L,trocou)=>{
+    lobby:mine(L=>{
       const N=U.net,me=N.me;if(U.gone==='caiu')U.gone='';
-      if(!me)return;
-      if(L.started&&me.role){if(U.scr!=='game'&&U.scr!=='end'&&U.view&&U.view.me===me.role)game();else if(U.scr==='game'){hudVoices();layer()}else if(U.scr==='lobby'||U.scr==='menu'&&!U.busy)lobby();return}
-      if(!L.started&&(U.scr==='game'||U.scr==='end')){closeGame();U.view=null;return lobby()}
+      if(!me)return;const papel=me.spec?'spec':me.role;
+      if(L.started&&papel){
+        if(L.intro){if(U.scr!=='intro')intro();return}
+        if(U.scr==='game'&&!U.endT2&&U.view&&U.view.me!==papel){         // Motim: apaga a tela antiga antes de receber a nova
+          letGo(true);closeGame();U.view=null;U.scr='troca';U.turned=true;app.innerHTML=cartaz(papel,'Motim!');return}
+        if(U.scr==='game'){hudVoices();layer()}else if(U.scr==='lobby'||U.scr==='menu'&&!U.busy){U.view=null;lobby()}
+        return}
+      if(!L.started&&['game','end','intro','troca'].includes(U.scr)){N.stopVoice();closeGame();U.view=null;U.duel=null;return lobby()}
       if(U.scr==='lobby')lobby();
     }),
     view:mine(v=>onView(v)),fx:mine(f=>onFx(f)),
+    duel:mine(d=>onDuel(d)),
     voice:mine(()=>{if(U.scr==='game')hudVoices()}),
-    notice:mine(w=>{
+    notice:mine((w,arg)=>{
       if(w==='sala'){if(U.busy==='join')fail(U.net,`Não encontrei a sala ${U.code}. Confira o código com quem criou.`);return}
-      if(w==='cheia')return fail(U.net,'Essa sala já tem três jogadores.');
-      if(w==='versao')return fail(U.net,'O anfitrião está com outra versão do jogo. Recarreguem a página nos três aparelhos até aparecer v'+VERSION+' no menu.');
+      if(w==='cheia')return fail(U.net,L0().ship==='b'?'O Navio B já tem três tripulantes.':'Essa sala está cheia.');
+      if(w==='plateia')return fail(U.net,'A plateia está cheia: a sala já tem 3 jogadores por navio e 4 espectadores. Tente de novo quando alguém sair.');
+      if(w==='navio'){const m=arg||{};if(m.vaga)return paraB(m);if(m.plateia)return toast('A plateia já tem 4 espectadores.');if(m.andando)return toast('O duelo já começou. Você pode assistir como espectador.');const N=U.net;toast('Alguém está abrindo o Navio B. Só um instante…');clearTimeout(U.navT);U.navT=setTimeout(()=>{if(U.net===N&&N.me&&N.me.doca)N.toShip('b')},1800);return}
+      if(w==='versao')return fail(U.net,'O anfitrião está com outra versão do jogo. Recarreguem a página em todos os aparelhos até aparecer v'+VERSION+' no menu.');
       if(w==='voz')return toast('Uma das vozes não conecta nesta rede. Tente no mesmo Wi-Fi, ou configure o servidor TURN no início do arquivo.',7000);
       if(w==='caiu'){U.gone='caiu';letGo(true);if(U.scr==='game')layer();else toast('Conexão perdida. Tentando voltar para a sala…',5000)}
       if(w==='host'){const fim=U.scr==='end';quit();U.err=fim?'O anfitrião encerrou a sala.':'O anfitrião saiu ou perdeu a conexão, e a sala foi encerrada.';menu()}
     })
   };
 }
-function quit(){letGo(true);closeGame();if(U.net)U.net.leave();U.net=null;U.view=null;U.gone='';U.busy=false;U.err=''}
+const L0=()=>U.net&&U.net.lobby||{};
+function quit(){letGo(true);closeGame();if(U.net)U.net.leave();U.net=null;U.view=null;U.gone='';U.busy=false;U.err='';U.duel=null;U.sheet=false}
 function closeGame(){
+  if(U.intro){U.intro.dispose();U.intro=null}clearTimeout(U.introT);U.menu=false;U.ptt=0;U.sabId=0;app.classList.remove('low','storm','curto','treva');{const o=$('#motim');if(o)o.remove()}
   if(SM){SM.dispose();SM=null}if(chalk){chalk.unmount();chalk=null}if(slate){slate.unmount();slate=null}clearTimeout(tick.t);clearInterval(U.loop);clearTimeout(U.endT);U.loop=0;
   Snd.deaf=false;FX.stop();U.built='';U.layer='';U.press=null;U.big=U.wide=U.zoom=false;U.cell=null;U.sel=0;U.focus=0;U.birdId=0;U.num=false;
   if(wake){wake.release().catch(()=>{});wake=null}
@@ -1649,11 +1993,11 @@ function closeGame(){
 function onView(v){
   const era=U.view;if(era&&era.me!==v.me)closeGame();U.view=v;U.at=now();
   const N=U.net,L=N.lobby;if(!N.training&&!(L&&L.started))return;
-  if(v.status==='won'||v.status==='lost'){if(U.scr==='game'&&!U.endT2)return finish();if(U.scr!=='game')return;return}
+  if(v.status==='won'||v.status==='lost'){if(U.scr==='game'&&U.built!==v.me)return;if(U.scr==='game'&&!U.endT2)return finish();if(U.scr!=='game')return;return}
   if(U.scr!=='game'||U.built!==v.me)return game();
-  if(v.me==='surdo'){if(era&&v.hand!==era.hand&&!v.modules[v.hand].solved)U.focus=v.hand;surdo()}
+  if(veBomba()){if(era&&v.hand!==era.hand&&!v.modules[v.hand].solved)U.focus=v.hand;surdo()}
   if(v.me==='cego')tato();
-  if(v.me==='mudo')birdPage();birdUi();
+  if(v.me==='mudo')birdPage();birdUi();sabUi();
   if(!playing())letGo(true);
   layer();if(playing()&&SM)SM.kick();
 }
@@ -1661,15 +2005,17 @@ const playing=()=>U.view&&U.view.status==='play'&&!U.gone&&U.scr==='game';
 const remain=()=>{const v=U.view;return v.frozen?v.rem:Math.max(0,v.rem-(now()-U.at))};
 function game(){
   const v=U.view,me=v.me;closeGame();U.scr='game';U.built=me;U.endT2=false;U.role=me;Snd.deaf=me==='surdo';
-  const tr=U.net.training;
-  app.innerHTML=`<div id="game"><div id="hud"><div class="zl">${tr?ROLES.map(r=>`<button class="seat ${r===me?'on':''}" data-a="swap" data-v="${r}" aria-label="Ver como ${ROLE[r].tit}" aria-pressed="${r===me}">${fa(r)}</button>`).join(''):`<span class="fa me">${avatar(me)}</span>`}<b>${ROLE[me].tit}</b></div>
-   <div class="zc">${me==='surdo'?'<div id="timer" role="timer">00:00</div><div class="fuses" id="errs"></div>':tr&&me==='cego'?'<span class="pill">Treino</span>':me==='mudo'?knockBtn():''}</div><div class="zr" id="vozes"></div></div>
-   <div id="play" class="p-${me}">${{surdo:surdoHtml,cego:cegoHtml,mudo:mudoHtml}[me]()}</div></div><div id="vig"></div><div id="flash"></div><div id="layer"></div>`;
+  const tr=U.net.training,L=tr?null:U.net.lobby,D=L&&L.duel,sp=me==='spec',P=sp?'surdo':me,nv=D&&(sp?U.net.focus:L.ship);app.classList.toggle('storm',!!v.storm);app.classList.toggle('curto',!!v.short);
+  app.innerHTML=`<div id="game" class="${D?'g-duelo':''}"><div id="hud"><div class="zl">${tr?ROLES.map(r=>`<button class="seat ${r===me?'on':''}" data-a="swap" data-v="${r}" aria-label="Ver como ${ROLE[r].tit}" aria-pressed="${r===me}">${fa(r)}</button>`).join(''):sp?'':`<span class="fa me" ${D?`style="border-color:${NAVIO[nv].cor}"`:''}>${avatar(me)}</span>`}${sp?`<b class="esp">${D?selo(nv)+NAVIO[nv].nome:'Assistindo'}</b>`:D?`<span class="rv" id="rival"></span>`:`<b>${ROLE[me].tit}</b>`}</div>
+   <div class="zc">${veBomba()?'<div id="timer" role="timer">00:00</div><div class="fuses" id="errs"></div>':tr&&me==='cego'?'<span class="pill">Treino</span>':me==='mudo'?knockBtn():''}</div><div class="zr" id="vozes"></div></div>
+   <div id="play" class="p-${P} ${sp?'p-spec':''} ${sp&&D?'p-duelo':''}">${sp?specHtml(D):{surdo:surdoHtml,cego:cegoHtml,mudo:mudoHtml}[me]()}</div></div><div id="vig"></div><div id="raio"></div><div id="flash"></div><div id="layer"></div>`;
   FX.mount();hudVoices();
-  if(me==='surdo'){slate=new Board();slate.mount($('#slate canvas'));start3d();U.focus=v.hand||0;surdo()}
+  if(veBomba()){slate=new Board();slate.mount($('#slate canvas'));start3d();U.focus=v.hand||0;surdo()}
   if(me==='cego'){U.focus=Math.max(0,v.modules.findIndex(m=>!m.solved));tato();tick()}
-  if(me==='mudo'){chalk=new Chalk(new Board(),op=>act({type:'board',op}));chalk.mount($('#slate canvas'));chalk.clear();U.page='wires';page(false)}
-  birdUi();U.loop=setInterval(beat,70);layer();wakeBtn();
+  if(me==='mudo'){chalk=new Chalk(new Board(),op=>act({type:'board',op}));chalk.mount($('#slate canvas'));U.page='wires';page(false)}
+  birdUi();sabUi();rivalUi();U.loop=setInterval(beat,70);layer();wakeBtn();
+  if(U.turned){U.turned=false;const e=document.createElement('div');e.id='motim';e.className='vez';e.innerHTML=cartaz(me,'Motim!');app.appendChild(e);setTimeout(()=>e.remove(),1500);if(me!=='surdo')Snd.play('good')}
+  else if(!tr&&L.curses&&pragas(L).length&&v.status==='play')toast('Maldições: '+pragas(L).join(', '),3200);
   if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{if(U.loop)wake=w;else w.release()}).catch(()=>{});
 }
 /* ----- papagaio nas telas (o anfitrião manda; aqui só se desenha) ----- */
@@ -1680,7 +2026,7 @@ function birdUi(){
   if(o&&+o.dataset.id===id)return;if(o)o.remove();if(!b)return;
   if(v.me==='cego'){const e=document.createElement('div');e.id='loro';e.dataset.id=id;e.className='grasna';e.setAttribute('role','status');e.textContent='Um papagaio pousou na bomba e imita bipes!';$('#play').appendChild(e);return}
   const e=document.createElement('button');e.id='loro';e.dataset.id=id;e.dataset.a='shoo';e.setAttribute('aria-label','Espantar o papagaio');
-  if(v.me==='surdo'){e.className='loro '+b.at;e.innerHTML=LORO;(b.at==='lousa'?$('#slate'):$('.zc')).appendChild(e)}
+  if(veBomba()){e.className='loro '+b.at;e.innerHTML=LORO;(b.at==='lousa'?$('#slate'):$('.zc')).appendChild(e)}
   else{e.className='loro '+(b.how==='pena'?'pena q'+b.q:'canto');e.innerHTML=(b.how==='pena'?'<svg class="rabisco" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20Q50-10 100 14t100-4v96q-50 22-98 4T0 104z" fill="#E63946" stroke="#1C1917" stroke-width="4"/><path d="M14 40q40-30 60 6t54 0 58 4M10 70q46-26 70 4t56-6 54 6M20 96q40-22 60 0t60-4 44 2" fill="none" stroke="#1C1917" stroke-width="4" stroke-linecap="round"/><path d="M0 104q50-24 102 6t98-4" fill="none" stroke="#FFD23F" stroke-width="9"/></svg>':'')+LORO;$('.cover').appendChild(e)}
 }
 /* Vira o manual do Mudo para outra folha, uma vez por visita. */
@@ -1689,11 +2035,12 @@ function act(a){if(U.net)U.net.act(a)}
 /* Relógio do Surdo e pulsos de voz (~14 vezes por segundo). */
 function beat(){
   if(U.scr!=='game'||!U.net)return;const v=U.view;
-  if(v.me==='surdo'&&!v.end){const r=remain(),t=fmt(r),low=r<=30000;const T=$('#timer');if(T.textContent!==t)T.textContent=t;app.classList.toggle('low',low&&v.status==='play');if(SM){SM.setTime(t,low);SM.low=low}}
+  if(veBomba()&&!v.end){const r=remain(),t=fmt(r),low=r<=30000;const T=$('#timer');if(T.textContent!==t)T.textContent=t;app.classList.toggle('low',low&&v.status==='play');if(SM){SM.setTime(t,low);SM.low=low}}
   const l=U.net.voice.levels();ROLES.forEach(r=>{const a=U.lv[r]+=(l[r]-U.lv[r])*(l[r]>U.lv[r]?.7:.3),e=$('#vo-'+r);if(e)e.style.setProperty('--v',a.toFixed(2))});if(SM)SM.voice({...U.lv});
 }
 function hudVoices(){
   const z=$('#vozes');if(!z)return;const N=U.net;if(U.ptt)return;
+  if(N.spec){z.innerHTML=`<button class="ib" data-a="leave" aria-label="Sair" style="width:auto;flex:0 0 auto;padding:0 12px;font-weight:700">Sair</button>`;return}
   if(N.training){z.innerHTML=`<button class="ib" data-a="pause" aria-label="Pausar">${ui('pause',22)}</button>`;return}
   const L=N.lobby,V=N.voice,me=N.role,mudo=me==='mudo',on=V.state==='mic';
   z.innerHTML=ROLES.map(r=>{const p=L.players.find(x=>x.role===r&&x.on),fala=r!=='mudo'&&p&&p.aud==='mic'&&!p.muted;return `<span class="vo ${p?'':'off'}" id="vo-${r}" title="${ROLE[r].tit}">${fa(r)}${fala||r==='mudo'&&p?'':`<i><svg width="12" height="12" viewBox="0 0 24 24" aria-label="Sem voz">${U_IC.mic}${U_IC.off}</svg></i>`}</span>`}).join('')+
@@ -1706,8 +2053,8 @@ function surdoHtml(){return `<div id="stage"><div id="gl"></div><div id="flat"><
 function surdo(){
   const v=U.view;if(!$('#mtabs'))return;
   $('#mtabs').classList.toggle('many',v.modules.length>5);$('#mtabs').innerHTML=v.modules.map((m,i,M)=>`<button class="mt ${i===U.focus?'on':''} ${m.solved?'done':''} ${i===v.hand&&!m.solved?'hand':''}" data-a="tab" data-v="${i}" role="tab" aria-selected="${i===U.focus}">${nomeMod(M,i)}</button>`).join('');
-  $('#errs').innerHTML=U.net.training?`<span class="pill">Erros: ${v.strikes}</span>`:`<span class="pill" aria-label="${v.strikes} erros, ${v.max} tolerados">${Array.from({length:v.max},(_,i)=>`<span style="color:${i<v.strikes?'#ff6b74':'#ffffff55'}">✖</span>`).join(' ')}</span>`;
-  if(SM)SM.update(v,U.focus,remain()<=30000);else{const m=v.modules[U.focus],f=$('#flat'),s=JSON.stringify([U.focus,m]);if(f.dataset.s!==s){f.dataset.s=s;f.innerHTML=flatModule(m)+(m.solved?'<div class="chip ok" style="position:absolute;left:50%;top:45%;transform:translate(-50%,-50%) rotate(-8deg);font-size:26px;border:3px solid #fff;padding:6px 16px">✔ Desarmado</div>':'')}}
+  $('#errs').innerHTML=U.net.training?`<span class="pill">Erros: ${v.strikes}</span>`:v.sudden?'<span class="pill" aria-label="Morte Súbita: nenhum erro tolerado">☠ 1 erro = cabum</span>':`<span class="pill" aria-label="${v.strikes} erros, ${v.max} tolerados">${Array.from({length:v.max},(_,i)=>`<span style="color:${i<v.strikes?'#ff6b74':'#ffffff55'}">✖</span>`).join(' ')}</span>`;
+  if(SM){SM.storm=!!v.storm;SM.curto=!!v.short}if(SM)SM.update(v,U.focus,remain()<=30000);else{const m=v.modules[U.focus],f=$('#flat'),s=JSON.stringify([U.focus,m]);if(f.dataset.s!==s){f.dataset.s=s;f.innerHTML=flatModule(m)+(m.solved?'<div class="chip ok" style="position:absolute;left:50%;top:45%;transform:translate(-50%,-50%) rotate(-8deg);font-size:26px;border:3px solid #fff;padding:6px 16px">✔ Desarmado</div>':'')}}
 }
 async function start3d(){
   const box=$('#gl');
@@ -1718,6 +2065,61 @@ async function start3d(){
 }
 function flat2d(){const s=$('#stage');if(!s)return;s.classList.remove('is3d');$('#gl').innerHTML='';$('#lupa').hidden=true;$('#flat').dataset.s='';surdo()}
 function zoom(){U.zoom=!U.zoom;if(SM)SM.setZoom(U.zoom)}
+/* ----- Espectador: a cena e a lousa, sem nenhum controle ----- */
+function specHtml(D){return `<div id="stage"><div id="gl"></div><div id="flat"></div><div id="mtabs" role="tablist"></div><button class="ib" id="lupa" data-a="zoom" aria-label="Aproximar ou afastar" style="position:absolute;right:7px;bottom:7px;background:var(--perg);border:3px solid var(--ink);z-index:2">${ui('zoom',28)}</button></div>
+  <div id="side"><div class="slate" id="slate"><canvas></canvas></div><div class="cellbar v" id="trecho">Aqui aparece o trecho do manual que o Mudo enviar</div>${D?'<div id="placar"></div>':''}<div style="flex:1"></div>
+  <div class="row"><button class="btn sec g" data-a="big" id="verl">Ver lousa</button>${D?`<button class="btn g" data-a="foco">Ver ${NAVIO[U.net.focus==='a'?'b':'a'].nome}</button>`:''}</div></div>`}
+/* ----- Duelo: placar do rival, painel da plateia, abertura e fim ----- */
+const nomeNavio=()=>L0().duel?NAVIO[U.net.focus].nome:'O navio';
+const errosTxt=n=>`${n} erro${n===1?'':'s'}`;
+function onDuel(d){
+  const o=U.duel;U.duel=d;if(U.scr==='game')rivalUi(o);if(U.scr==='end'&&U.view&&JSON.stringify(o&&o.res)!==JSON.stringify(d.res)&&$('.duelo'))end(U.view,false);
+}
+function rivalUi(o){
+  const d=U.duel,e=$('#rival'),p=$('#placar');
+  if(e){
+    const k=L0().ship==='a'?'b':'a',r=d&&d[k],fora=d&&!d.on&&!(r&&r.over);
+    e.style.setProperty('--c',NAVIO[k].cor);e.setAttribute('aria-label',r?`Rival: ${r.solved} de ${r.total} módulos, ${errosTxt(r.strikes)}`:'Rival');
+    e.innerHTML=`<i>${ic(NAVIO[k].ic,20)}</i><span><b><u>Rival: </u>${r?r.solved+'/'+r.total:'–'}</b><small>${fora?'sem sinal, reconectando':r?errosTxt(r.strikes)+(r.miss?' · pausado':''):'\u00a0'}</small></span>`;e.classList.toggle('fora',!!fora);
+    const v=o&&o[k];if(v&&r&&v.id===r.id){if(r.over==='lost'||r.strikes>v.strikes)kickCls(e,'ruim');else if(r.solved>v.solved)kickCls(e,'boa')}
+  }
+  if(p&&d)p.innerHTML=['a','b'].map(k=>{const r=d[k];return `<div class="${U.net.focus===k?'on':''}" style="--c:${NAVIO[k].cor}"><i>${ic(NAVIO[k].ic,20)}</i><span><b>${NAVIO[k].nome}: ${r?r.solved+'/'+r.total:'–'}</b><small>${r?`${errosTxt(r.strikes)} · mandou ${r.sent} · levou ${r.got}${r.turns?` · ${r.turns} moti${r.turns>1?'ns':'m'}`:''}${r.miss?' · pausado':''}`:'sem dados'}</small></span></div>`}).join('')+(d.on||d.res?'':'<small>Navio B sem sinal, reconectando</small>');
+}
+const cartaz=(papel,t)=>`<div class="cartaz">${papel==='spec'?'':`<div class="bigav">${fa(papel)}</div>`}<div><h2>${t}</h2>${papel==='spec'?'<p>Os papéis giraram.</p>':`<p>Agora você é o <b>${ROLE[papel].curto}</b></p><small>${ROLE[papel].missao}</small>`}</div></div>`;
+function intro(){
+  closeGame();U.scr='intro';U.view=null;U.duel=null;U.sheet=false;Snd.deaf=U.net.role==='surdo';
+  app.innerHTML=`<div id="intro"><canvas></canvas><div class="tit"><span style="--c:${NAVIO.a.cor}">NAVIO A</span><i>vs</i><span style="--c:${NAVIO.b.cor}">NAVIO B</span><b>Desarme primeiro!</b></div><button class="pular" data-a="pular">Pular</button></div>`;
+  U.intro=new DuelIntro($('#intro canvas'));U.introT=setTimeout(preparar,ABERTURA-700);
+}
+/* Entre a animação e a largada: quem você é e o que fazer. Pular adianta só a sua tela. */
+function preparar(){
+  if(U.scr!=='intro')return;clearTimeout(U.introT);if(U.intro){U.intro.dispose();U.intro=null}const N=U.net,L=N.lobby,p=N.spec?'spec':N.role;
+  app.innerHTML=`<div class="screen prep"><div class="cartaz">${p==='spec'?'':`<div class="bigav">${fa(p)}</div>`}<div><h2>${p==='spec'?'Prepare a pipoca!':'Preparar…'}</h2>${p==='spec'?'<p>O duelo já vai começar.</p>':`<p>${selo(L.ship)} ${NAVIO[L.ship].nome}, você é o <b>${ROLE[p].curto}</b></p><small>${ROLE[p].missao}</small>`}</div></div></div>`;
+}
+function fimDuelo(v){
+  const d=U.duel||{},r=d.res,sp=v.me==='spec',L=U.net.lobby,meu=sp?null:L.ship,win=r?r.win:v.status==='won'?L.ship:L.ship==='a'?'b':'a',per=win==='a'?'b':'a',ganhou=!sp&&win===meu;
+  const por=r&&r.por==='won'?`Desarmou tudo em ${fmt(r.el)}.`:r&&r.por==='lost'?`O barril do ${NAVIO[per].nome} explodiu aos ${fmt(r.el)}.`:r&&r.por==='fuga'?`O ${NAVIO[per].nome} abandonou o duelo.`:'';
+  const lin=k=>{const x=d[k];return `<div class="pl ${win===k?'vence':''}" style="--c:${NAVIO[k].cor}">${selo(k)}<b>${NAVIO[k].nome}${meu===k?' (você)':''}</b><span>${x?`<b>${x.solved}/${x.total}</b> módulos`:'sem dados'}</span><span>${x?`<b>${x.strikes}</b> erro${x.strikes===1?'':'s'}`:''}</span><span>${x?`<b>${x.sent}</b> sabotage${x.sent===1?'m':'ns'}`:''}</span></div>`};
+  app.innerHTML=`<div class="screen two end duelo"><div><h1>${NAVIO[win].nome} venceu!</h1><div class="trio" style="margin-top:8px">${ROLES.map(q=>avatar(q,sp||ganhou?'vitoria':'erro')).join('')}</div></div>
+   <div class="col"><div class="hint" style="text-align:center;font-size:15px">${por}</div>${lin('a')}${lin('b')}
+   ${sp?'<div class="hint" style="text-align:center">Você continua na plateia se houver revanche.</div>':'<button class="btn big" data-a="relobby">Revanche, mesmos times</button>'}
+   <div class="row"><button class="btn sec g" data-a="gab">Ver as respostas</button><button class="btn perg g" data-a="leave">Sair</button></div>${sp?'':'<div class="hint" style="text-align:center">A chamada de voz foi encerrada e o microfone está desligado.</div>'}</div></div>`;
+}
+/* ----- sabotagens nas telas ----- */
+const MANCHA=['M50 6C74 2 96 20 92 46c10 10 2 30-14 30-4 18-30 22-40 10C18 92 2 74 10 56-2 40 12 14 32 18 36 10 42 7 50 6z','M46 8c20-10 44 4 44 26 14 14 4 38-14 40-10 18-34 18-44 6C12 84-2 62 10 46 4 26 24 8 46 8z','M54 10c18-6 38 10 34 32 12 16-2 36-20 36-14 16-40 10-46-8C2 62 2 36 20 30 22 14 40 6 54 10z'];
+function sabUi(){
+  const v=U.view,s=v.sab,id=s?s.id:0;if((U.sabId||0)===id)return;U.sabId=id;
+  ['#tinta','#respingo'].forEach(q=>{const o=$(q);if(o)o.remove()});const B=$('#book');if(B)B.classList.toggle('vento',!!s&&s.kind==='wind');
+  if(!s)return;
+  if(s.kind==='wind'&&v.me==='mudo'&&!v.end){U.page=s.page!==U.page?s.page:TYPES[(TYPES.indexOf(s.page)+1)%TYPES.length];page()}
+  if(s.kind==='ink'&&veBomba()){
+    const nova=(x,y,w,i)=>`<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="left:${x}%;top:${y}%;width:${w}%;height:${w*1.55}%;animation-delay:${i*70}ms" aria-hidden="true"><path d="${MANCHA[i%3]}" fill="#1b1430" stroke="#0a0714" stroke-width="3"/><path d="M28 34q6-14 20-14" fill="none" stroke="#6d5a9c" stroke-width="6" stroke-linecap="round"/></svg>`;
+    const T=document.createElement('div');T.id='tinta';T.setAttribute('aria-label','Tinta de lula: passe o dedo para limpar');T.innerHTML=[[2,-6,36],[34,4,33],[64,-8,35],[8,48,34],[42,50,30],[70,42,33]].map((p,i)=>nova(...p,i)).join('');$('#slate').appendChild(T);
+    const R=document.createElement('div');R.id='respingo';R.innerHTML=nova(-6,62,20,1)+nova(88,-8,18,2);$('#stage').appendChild(R);
+    if(v.me==='spec')return;const limpa=e=>{e.stopPropagation();U.naTinta=true;[...T.children].forEach(m=>{const q=m.getBoundingClientRect();if(m.dataset.x)return;if(e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom){m.dataset.x=1;m.classList.add('sai');Snd.play('chalk');vibrate(15)}});if([...T.children].every(m=>m.dataset.x)){T.remove();act({type:'limpa'})}};
+    T.addEventListener('pointerdown',limpa);T.addEventListener('pointermove',limpa);T.addEventListener('click',e=>e.stopPropagation());
+  }
+}
 /* ----- Cego: só formas para tocar, nenhuma pista ----- */
 function cegoHtml(){return `<div class="cl" id="lista"></div><div id="tato"></div><div class="cl"><button class="tt" id="ouvir" data-a="listen" style="flex:1 1 60px">${ic('ear',30)}<span>Encostar o ouvido</span></button>${knockBtn()}</div>`}
 function tato(){
@@ -1733,7 +2135,7 @@ function tato(){
   if(m.type==='order')box.innerHTML=`<div class="cruz">${RING.map(d=>`<button class="tt c${d}" data-a="dir" data-v="${d}"><span style="font-size:32px;line-height:1">${d}</span><small>${DIRS[d].nome}</small></button>`).join('')}</div>`;
 }
 /* Tique-taque: chega mais rápido com erros e no fim, sem mostrar número nenhum. */
-function tick(){clearTimeout(tick.t);if(U.scr!=='game'||U.role!=='cego')return;if(playing()&&now()>Snd.busyUntil){tick.n=!tick.n;Snd.play(tick.n?'tic':'tac');if(Math.random()<.3)Snd.play('fuse')}tick.t=setTimeout(tick,1000/((U.view&&U.view.pace)||1))}
+function tick(){clearTimeout(tick.t);if(U.scr!=='game'||U.role!=='cego')return;if(playing()&&now()>Snd.busyUntil){tick.n=!tick.n;Snd.play(tick.n?'tic':'tac');if(Math.random()<.3)Snd.play('fuse')}tick.t=setTimeout(tick,1000/(((U.view&&U.view.pace)||1)*(U.view&&U.view.short?1.35:1)))}
 /* ----- Mudo: manual, lousa e carimbos ----- */
 function mudoHtml(){return `<div id="book"><div class="ribs" role="tablist">${TYPES.map(m=>`<button class="rib" data-a="page" data-v="${m}" role="tab">${MOD[m].nome}</button>`).join('')}</div>
    <div class="cover"><div class="pg l" id="pl"></div><div class="pg r" id="pr"></div><div class="rings">${'<i></i>'.repeat(9)}</div></div><div class="thumb a">${THUMB}</div><div class="thumb b">${THUMB}</div></div>
@@ -1751,10 +2153,11 @@ function sendBtn(){const o=$('#mostrar');if(o)o.remove();if(!U.cell||U.cell.m!==
 function layer(){
   const box=$('#layer');if(!box)return;const v=U.view,N=U.net,L=N.lobby,me=!N.training&&N.me;let h='';
   if(U.gone==='caiu')h='<div class="layer thin"><div class="box" style="max-width:460px"><h2>Conexão perdida</h2><p>Tentando voltar para a sala. A partida fica pausada enquanto isso.</p><button class="btn red" data-a="leave">Sair da sala</button></div></div>';
+  else if(me&&me.spec){if(v.status==='paused')h=`<div class="aviso">Partida pausada${v.missing.length?': falta '+v.missing.map(r=>ROLE[r].tit).join(' e '):''}</div>`}
   else if(me&&!me.ready&&!v.end)h=`<div class="layer"><div class="box" style="max-width:460px"><div class="bigav">${fa(me.role)}</div><h2>A partida está em andamento</h2><button class="btn big" data-a="ready">Voltar ao jogo</button><button class="btn perg" data-a="leave">Sair da sala</button></div></div>`;
-  else if(v.status==='paused'){
-    const V=N.voice,mis=v.missing;
-    h=`<div class="layer thin"><div class="box h"><div><div class="bigav">${fa(mis[0]||v.me)}</div></div><div class="col"><h2>${mis.length?mis.map(r=>ROLE[r].tit).join(' e ')+(mis.length>1?' caíram':' caiu'):'Pausa'}</h2>
+  else if(v.status==='paused'||U.menu&&!v.end){
+    const V=N.voice,mis=v.missing,corre=v.status!=='paused';
+    h=`<div class="layer thin"><div class="box h"><div><div class="bigav">${fa(mis[0]||v.me)}</div></div><div class="col"><h2>${mis.length?mis.map(r=>ROLE[r].tit).join(' e ')+(mis.length>1?' caíram':' caiu'):corre?'Menu':'Pausa'}</h2>${corre?'<p><b>No duelo o relógio não para.</b></p>':''}
      ${mis.length?`<p>A partida volta quando ${mis.length>1?'eles entrarem':'ele entrar'} de novo com o código <b>${L.code}</b>.</p>`:`<p>${ROLE[v.me].missao}</p><button class="btn big" data-a="resume">Continuar</button>`}
      <label class="row"><b>Volume da bomba</b><input class="g" type="range" id="vol" min="0" max="1" step=".05" value="${Snd.vol}" aria-label="Volume da bomba"></label>
      ${!N.training&&V.state==='mic'?`<div class="seg">${[['0','Microfone aberto'],['1','Segurar para falar']].map(([k,t])=>`<button data-a="pttmode" data-v="${k}" class="${(V.ptt?'1':'0')===k?'on':''}" style="color:${(V.ptt?'1':'0')===k?'':'#fff'}">${t}</button>`).join('')}</div>`:''}
@@ -1771,13 +2174,22 @@ function wakeBtn(){
 function onFx(f){
   if(U.scr!=='game')return;const me=U.view.me;
   if(f.type==='toast')return toast(f.text);
+  if(f.type==='thunder'){kickCls($('#raio'),'on');Snd.thunder();if(me!=='spec')vibrate([60,40,120]);if(SM)SM.fx('trovao');return}
+  if(f.type==='motim'){let e=$('#motim');if(!e){e=document.createElement('div');e.id='motim';e.setAttribute('role','alert');app.appendChild(e)}e.className='conta';e.innerHTML=`<div>MOTIM EM <b>${f.n}</b></div>`;Snd.siren(f.n);vibrate([90,60,90]);clearTimeout(U.motT);U.motT=setTimeout(()=>{if(e.className==='conta')e.remove()},1500);return}
+  if(f.type==='sent'){toast(me==='spec'?`${nomeNavio()} mandou ${SABOT[f.kind].nome}!`:`Sabotagem enviada: ${SABOT[f.kind].nome}!`,2000);if(me!=='surdo')Snd.canhao();vibrate(40);return}
+  if(f.type==='sab'){if(f.act!=='hit')return;toast(me==='spec'?`${nomeNavio()} levou ${SABOT[f.kind].nome}!`:`Rival mandou ${SABOT[f.kind].nome}!`,2600);vibrate([50,40,90]);if(me!=='surdo'){if(f.kind==='ink')Snd.splat();if(f.kind==='wind')Snd.vento()}return}
   if(f.type==='bird'){
     if(f.act==='land'){Snd.play('louro');Snd.play('asas');vibrate([40,50,40,50,40]);if(f.fake){Snd.mimic(f.fake);kickCls($('#tato'),'treme')}}
     if(f.act==='leave')Snd.play('asas');
     if(f.act==='shoo'){Snd.play('penas');vibrate([30,30,60]);const e=$('#loro'),A=app.getBoundingClientRect(),r=e?e.getBoundingClientRect():A;FX.penas(r.left-A.left+r.width/2,r.top-A.top+r.height/2);flash('good');toast((f.by===me?'Você':ROLE[f.by].tit)+' espantou o papagaio!',1700);if(SM)SM.fx('shoo')}
     return;
   }
-  if(f.type==='board'){if(!slate)return;slate.add(f.op);const t=$('#trecho');
+  if(f.type==='board'){
+    if(f.op.k==='lote'){                                   // desenho inteiro: chegada, volta ou troca de papel
+      const B=chalk?chalk.board:slate,t=$('#trecho');if(!B)return;if(f.op.zera){B.ops=[];B.cell=null}f.op.ops.forEach(o=>B.add(o));B.redraw();
+      if(chalk){const s=B.ops.filter(o=>o.k==='stamp').pop();chalk.at=s?(s.at+1)%12:0}
+      if(t){t.className='cellbar'+(B.cell?'':' v');if(B.cell)t.innerHTML=excerpt(B.cell);else t.textContent='Aqui aparece o trecho do manual que o Mudo enviar'}return}
+    if(!slate)return;slate.add(f.op);const t=$('#trecho');
     if(f.op.k==='cell'){t.className='cellbar';t.innerHTML=excerpt(f.op);t.setAttribute('aria-label','Trecho do manual: '+MOD[f.op.m].nome)}
     if(f.op.k==='clear'){t.className='cellbar v';t.textContent='Aqui aparece o trecho do manual que o Mudo enviar'}
     if(f.op.k!=='line'||f.op.id!==U.lastLine){U.lastLine=f.op.id;if(SM)SM.fx('chalk');if(f.op.k!=='clear')kickCls($('#slate'),'new');}return}
@@ -1787,10 +2199,12 @@ function onFx(f){
   if(f.type==='solved'){Snd.play('good');vibrate([40,40,40]);flash('good');if(SM)SM.fx('solved');U.sel=0}
 }
 function finish(){
-  U.endT2=true;letGo(true);{const o=$('#loro');if(o)o.remove()}if(U.view.me==='surdo')surdo();if(SM)SM.setBird(null);clearTimeout(tick.t);app.classList.remove('low');const won=U.view.status==='won';$('#layer').innerHTML='';U.layer='';
-  if(won){Snd.deaf=false;Snd.fanfare();FX.win();if(SM)SM.fx('win')}else{Snd.deaf=false;Snd.play('boom');vibrate([500,80,300]);kickCls($('#game'),'shake');if(SM)SM.fx('lose');else FX.boom();const b=document.createElement('div');b.id='boom';b.textContent='CABUM!';app.appendChild(b)}
-  if(SM)SM.kick();U.endT=setTimeout(()=>{const v=U.view;U.net.stopVoice();closeGame();U.scr='end';end(v,false)},won?3200:2300);
+  U.endT2=true;letGo(true);{const o=$('#loro');if(o)o.remove()}['#tinta','#respingo','#motim'].forEach(s=>{const o=$(s);if(o)o.remove()});U.menu=false;if(veBomba())surdo();if(SM)SM.setBird(null);clearTimeout(tick.t);app.classList.remove('low');const won=U.view.status==='won';$('#layer').innerHTML='';U.layer='';
+  if(won){Snd.deaf=false;Snd.fanfare();FX.win();if(SM)SM.fx('win')}else if(U.view.end.cause==='rival'){Snd.deaf=false;Snd.play('strike');vibrate([200,60,200]);$('#game').classList.add('perdeu');toast('O outro navio venceu primeiro!',2200);return fimEm()}
+  else{Snd.deaf=false;Snd.play('boom');vibrate([500,80,300]);kickCls($('#game'),'shake');if(SM)SM.fx('lose');else FX.boom();const b=document.createElement('div');b.id='boom';b.textContent='CABUM!';app.appendChild(b)}
+  if(SM)SM.kick();fimEm();
 }
+function fimEm(){U.endT=setTimeout(()=>{const v=U.view;U.net.stopVoice();closeGame();U.scr='end';end(v,false)},U.view.status==='won'?3200:2300)}
 const resumo=m=>{
   if(m.type==='wires')return [`Bipes: ${BEEP[m.sound]}. Luz ${m.led?'acesa':'apagada'}.`,`Cortar o fio ${m.solution} (${COL[m.colors[m.solution-1]].nome})`];
   if(m.type==='compass')return [`${m.pulses} batida${m.pulses>1?'s':''} e símbolo ${SYM[m.symbol]}.`,`Apontar para ${DIRS[m.solution].nome} e puxar o pino`];
@@ -1799,29 +2213,33 @@ const resumo=m=>{
   if(m.type==='order')return [`${SYM[m.syms[0]]}, ${SYM[m.syms[1]]}, agulha no ${DIRS[m.dir].nome}.`,m.vira?`Segundo par: ${rota(m,false).join(' ')}. Ímpar: ${rota(m,true).join(' ')}`:m.solution.join(' ')];
   return [`Som: ${MEL[m.melody]}.`,`${KEY[m.solution[0]]}, depois ${KEY[m.solution[1]]}`]};
 function end(v,gab){
-  U.scr='end';const e=v.end,won=v.status==='won',tr=U.net.training;U.view=v;
+  U.scr='end';const e=v.end,won=v.status==='won',tr=U.net.training,sp=v.me==='spec';U.view=v;if(!gab&&U.net.lobby&&U.net.lobby.duel)return fimDuelo(v);
   app.innerHTML=gab?`<div class="screen"><div class="top"><button class="btn perg" data-a="endback">Voltar</button><h2>As respostas</h2><span style="width:80px"></span></div><div class="gabs" style="color:var(--tinta)">${e.gab.map((m,i,M)=>{const [a,b]=resumo(m);return `<div class="gab"><h3>${nomeMod(M,i,'full')}${m.solved?' ✔':''}</h3>${a}<div class="ans">${b}</div></div>`}).join('')}</div></div>`
   :`<div class="screen two end"><div><h1>${won?'Desarmada!':'Cabum!'}</h1><div class="trio" style="margin-top:8px">${ROLES.map(r=>avatar(r,won?'vitoria':'erro')).join('')}</div></div>
    <div class="col"><div class="hint" style="text-align:center;font-size:15px">${won?'O barril virou enfeite de convés.':e.cause==='tempo'?'O pavio chegou ao fim.':'Foram erros demais para um barril só.'}</div>
    <div class="sts"><div><b>${fmt(e.rem)}</b>no relógio</div><div><b>${e.strikes}</b>erros</div><div><b>${e.stats.giz}</b>riscos e carimbos</div><div><b>${e.stats.louro}</b>papagaios espantados</div></div>
-   <button class="btn big" data-a="${tr?'again':'relobby'}">${tr?'Treinar de novo':'Jogar de novo'}</button><button class="btn sec" data-a="gab">Ver as respostas</button><button class="btn perg" data-a="leave">Sair</button>${tr?'':'<div class="hint" style="text-align:center">A chamada de voz foi encerrada e o microfone está desligado.</div>'}</div></div>`;
+   ${sp?'<div class="hint" style="text-align:center;font-size:15px">Você continua na plateia se eles jogarem de novo.</div>':`<button class="btn big" data-a="${tr?'again':'relobby'}">${tr?'Treinar de novo':'Jogar de novo'}</button>`}<button class="btn sec" data-a="gab">Ver as respostas</button><button class="btn perg" data-a="leave">Sair</button>${tr||sp?'':'<div class="hint" style="text-align:center">A chamada de voz foi encerrada e o microfone está desligado.</div>'}</div></div>`;
 }
 /* ---------- toques ---------- */
 function letGo(cancel){if(U.press===null)return;U.press=null;clearInterval(U.hiss);const p=$('#press');if(p){p.classList.remove('down');p.textContent='Segurar'}act({type:cancel?'holdcancel':'release',mod:U.focus})}
 const CLICK={
   diff(v){if(U.scr==='lobby')return U.net.setDiff(v);U.diff=v;Pref.set('diff',v);U.code=($('#code')||{value:''}).value.toUpperCase().replace(/[^A-Z0-9]/g,'');menu()},
-  create,train(){Snd.init();U.err='';U.net=new Training(handlers());U.view=null;U.net.start(U.diff)},
+  create(){create(false)},createduel(){create(true)},nave(v){U.net.toShip(v)},spec(){U.net.toSpec()},sheet(){U.sheet=!U.sheet;lobby()},pular(){preparar()},
+  docas(){const R=U.net,cod=R.lobby.code;if(!R.isHost&&R.lobby.ship==='a'){R.voice.close();return R.toHost({t:'docas'})}quit();U.code=cod;menu();join()},
+  motim(v){U.net.setMotim(v==='1')},curse(v){const [k,x]=v.split(':');U.net.setCurse(k,x==='1')},
+  foco(){const N=U.net,v=N.focus==='a'?'b':'a';closeGame();U.view=null;U.scr='troca';app.innerHTML=`<div class="screen"><h2 style="text-align:center;font-size:30px">Indo para o ${NAVIO[v].nome}…</h2><button class="btn perg" data-a="leave" style="justify-self:center">Sair</button></div>`;N.setFocus(v)},
+  train(){Snd.init();U.err='';U.net=new Training(handlers());U.view=null;U.net.start(U.diff)},
   role(v){U.net.setRole(v)},muffle(v){U.net.setMuffle(v)},parrot(v){U.net.setParrot(v==='1')},tparrot(v){Pref.set('louro',v);U.net.g.setParrot(v==='1');U.layer='';layer()},shoo(){act({type:'shoo'})},share,
   async ready(){if(U.busy)return;U.busy='mic';if(U.scr==='lobby')lobby();try{await U.net.setReady()}finally{U.busy=false}if(!U.net)return;if(U.scr==='lobby')lobby()},
   unready(){U.net.unready()},begin(){U.net.start()},relobby(){U.net.backToLobby()},
   leave(){quit();menu()},swap(v){if(v!==U.net.role)U.net.swap(v)},
   again(){U.view=null;U.net.start(U.diff)},gab(){end(U.view,true)},endback(){end(U.view,false)},
-  pause(){act({type:'pause'})},resume(){Snd.init();act({type:'resume'})},
+  pause(){if(L0().duel){U.menu=!U.menu;return layer()}act({type:'pause'})},resume(){Snd.init();if(U.menu){U.menu=false;layer()}if(U.view.status==='paused')act({type:'resume'})},
   mute(){const V=U.net.voice;if(V.state!=='mic')return toast('Este aparelho entrou sem microfone. Volte ao lobby para tentar de novo.');U.net.setMuted(!V.muted)},
   pttmode(v){U.net.voice.setPtt(v==='1');layer()},
   wake(){Snd.init();if(U.net&&U.net.voice.links)U.net.voice.links.forEach(l=>{if(l.el)l.el.play().catch(()=>{})})},
   tab(v){U.focus=+v;surdo()},zoom,
-  big(){U.big=!U.big;$('#slate').classList.toggle('big',U.big)},
+  big(){if(U.naTinta)return;U.big=!U.big;$('#slate').classList.toggle('big',U.big);const b=$('#verl');if(b)b.textContent=U.big?'Ver bomba':'Ver lousa'},
   hand(v){U.focus=+v;U.sel=0;Snd.play('tap');act({type:'hand',mod:U.focus});tato()},
   listen(){const m=U.view.modules[U.focus];if(now()<Snd.busyUntil)return;if(m.solved)return toast('Silêncio. Este já está desarmado.');if(m.type==='safe'||m.type==='order'){Snd.play('crank');act({type:'listen',mod:U.focus});return toast('Só engrenagens. Este módulo não dá pista de som.')}const sc=Snd.clue(m),b=$('#ouvir');b.classList.add('down');setTimeout(()=>b.classList.remove('down'),sc.total*1000);act({type:'listen',mod:U.focus})},
   rope(v){U.sel=+v;Snd.play('tap');vibrate(20);$('#tato').dataset.s='';act({type:'touch',mod:U.focus,i:U.sel});tato()},
@@ -1840,13 +2258,14 @@ const CLICK={
 const LIVE=new Set(['listen','rope','cut','turn','pull','key','stamp','wipe','sendcell','hand','shoo','dial','open','dir']);
 app.addEventListener('click',e=>{
   if(e.target.closest('#knock')&&e.detail===0)return act({type:'knock'}); // teclado
-  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(LIVE.has(a)&&!playing())return;if(U.press!==null&&a!=='mute'&&a!=='wake')return;
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(LIVE.has(a)&&!playing())return;if(U.press!==null&&a!=='mute'&&a!=='wake')return;if(b.closest('.p-spec')&&!['tab','zoom','big','foco'].includes(a))return;
   if(CLICK[a])CLICK[a](b.dataset.v);
 });
 app.addEventListener('submit',e=>{e.preventDefault();if(!U.busy)join()});
 app.addEventListener('input',e=>{if(e.target.id==='vol')Snd.setVol(+e.target.value)});
 /* pointerdown (e não click): funciona com outro dedo segurando a válvula. */
 app.addEventListener('pointerdown',e=>{
+  U.naTinta=false;                                         // o toque que limpou a tinta não amplia a lousa ao soltar
   const k=e.target.closest('#knock');if(k){if(playing()){kickCls(k,'hit');setTimeout(()=>k.classList.remove('hit'),160);act({type:'knock'})}return}
   const p=e.target.closest('#press');if(p&&U.press===null&&playing()){e.preventDefault();U.press=e.pointerId;try{p.setPointerCapture(e.pointerId)}catch(_){/* segue sem captura */}p.classList.add('down');p.textContent='Segurando';Snd.play('steam');vibrate(40);U.hiss=setInterval(()=>{Snd.play('steam');vibrate(30)},420);act({type:'hold',mod:U.focus});return}
   const t=e.target.closest('#ptt');if(t&&!U.ptt){e.preventDefault();U.ptt=e.pointerId;try{t.setPointerCapture(e.pointerId)}catch(_){/* segue sem captura */}t.classList.add('talk');U.net.voice.talk(true)}
