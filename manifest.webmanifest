@@ -1,0 +1,14 @@
+{
+  "name": "Bomba ao Mar! Trio do Caos",
+  "short_name": "Bomba ao Mar",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0c2c3f",
+  "theme_color": "#0f3b52",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
